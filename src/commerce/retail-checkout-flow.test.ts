@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
@@ -169,12 +169,12 @@ describe("retail checkout flow (WA-16)", () => {
   it("is not wired into any route or server function", () => {
     const hits: string[] = [];
     const walk = (dir: string) => {
-      for (const name of readdirSync(dir)) {
-        const full = join(dir, name);
-        if (statSync(full).isDirectory()) walk(full);
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
         else if (
-          /\.(ts|tsx)$/.test(name) &&
-          !/\.test\.tsx?$/.test(name) &&
+          /\.(ts|tsx)$/.test(entry.name) &&
+          !/\.test\.tsx?$/.test(entry.name) &&
           !full.endsWith("retail-checkout-flow.ts") &&
           readFileSync(full, "utf8").includes("retail-checkout-flow")
         )
