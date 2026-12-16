@@ -4,6 +4,10 @@ import type { Money } from "@/data/types";
 
 type Props = {
   price: Money;
+  /**
+   * Accepted for catalogue-contract compatibility but intentionally never rendered: the Quiet Arabian Luxury
+   * system shows one honest price and no discount-slashed (struck-through) comparison pricing.
+   */
   compareAtPrice?: Money;
   size?: "sm" | "md" | "lg";
   className?: string;
@@ -15,7 +19,7 @@ const sizes = {
   lg: "text-xl",
 };
 
-export function PriceDisplay({ price, compareAtPrice, size = "md", className }: Props) {
+export function PriceDisplay({ price, size = "md", className }: Props) {
   return (
     <p
       className={cn(
@@ -25,14 +29,6 @@ export function PriceDisplay({ price, compareAtPrice, size = "md", className }: 
       )}
     >
       <span className="text-foreground">{formatMoney(price)}</span>
-      {compareAtPrice ? (
-        <>
-          <span className="text-xs font-normal text-muted-foreground line-through">
-            {formatMoney(compareAtPrice)}
-          </span>
-          <span className="sr-only">reduced from {formatMoney(compareAtPrice)}</span>
-        </>
-      ) : null}
     </p>
   );
 }
