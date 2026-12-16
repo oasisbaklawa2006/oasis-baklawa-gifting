@@ -1,25 +1,32 @@
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { Children, isValidElement } from "react";
+import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 
 import { PriceDisplay } from "@/components/oasis/price-display";
 import type { Money } from "@/data/types";
+import { formatMoney } from "@/lib/format";
 
 const inr = (amount: number): Money => ({ amount, currency: "INR" });
 
+/** PriceDisplay is a pure component, so its returned element tree can be inspected without rendering markup. */
+const childrenOf = (props: Parameters<typeof PriceDisplay>[0]) => {
+  const root = PriceDisplay(props);
+  return Children.toArray((root.props as { children?: ReactNode }).children);
+};
+
 describe("PriceDisplay", () => {
-  it("shows the single current price", () => {
-    const html = renderToStaticMarkup(createElement(PriceDisplay, { price: inr(1100) }));
-    expect(html).toContain("1,100");
+  it("shows only the current price", () => {
+    const children = childrenOf({ price: inr(1100) });
+    expect(children).toHaveLength(1);
+    const [only] = children;
+    expect(isValidElement(only)).toBe(true);
+    expect((only as { props: { children: unknown } }).props.children).toBe(formatMoney(inr(1100)));
   });
 
-  it("never renders a struck-through or 'reduced from' comparison price", () => {
-    const html = renderToStaticMarkup(
-      createElement(PriceDisplay, { price: inr(1100), compareAtPrice: inr(1300) }),
-    );
-    expect(html).toContain("1,100");
-    expect(html).not.toContain("1,300");
-    expect(html).not.toContain("line-through");
-    expect(html).not.toContain("reduced from");
+  it("renders no struck-through or 'reduced from' comparison price when compareAtPrice is supplied", () => {
+    const children = childrenOf({ price: inr(1100), compareAtPrice: inr(1300) });
+    expect(children).toHaveLength(1);
+    const [only] = children;
+    expect((only as { props: { children: unknown } }).props.children).toBe(formatMoney(inr(1100)));
   });
 });
