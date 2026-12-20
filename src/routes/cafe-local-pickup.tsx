@@ -31,22 +31,22 @@ function CafeLocalPickupPage() {
         ]}
       />
       <div className="mt-12">
-      <EmptyState
-        title={cafeLocalPickupStub.label}
-        description={cafeLocalPickupStub.description}
-        action={
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button asChild variant="outline">
-              <Link to="/shop" search={{ channel: CAFE_LOCAL_PICKUP_CHANNEL }}>
-                Shop filter (stub)
-              </Link>
-            </Button>
-            <Button asChild>
-              <Link to="/shop">Browse the published range</Link>
-            </Button>
-          </div>
-        }
-      />
+        <EmptyState
+          title={cafeLocalPickupStub.label}
+          description={cafeLocalPickupStub.description}
+          action={
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button asChild variant="outline">
+                <Link to="/shop" search={{ channel: CAFE_LOCAL_PICKUP_CHANNEL }}>
+                  Shop filter (stub)
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link to="/shop">Browse the published range</Link>
+              </Button>
+            </div>
+          }
+        />
       </div>
       <p className="mx-auto mt-8 max-w-lg text-center text-xs text-muted-foreground">
         Pending Core / AI Studio publication. No SKUs, prices or pickup promises are shown.

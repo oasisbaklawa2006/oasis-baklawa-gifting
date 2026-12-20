@@ -37,8 +37,7 @@ export const designCollectionFamilies: Collection[] = [
     slug: "jodhpur",
     name: "Jodhpur",
     kicker: "Design family",
-    description:
-      "Jodhpur family assortment. Not listed for sale until publication is certified.",
+    description: "Jodhpur family assortment. Not listed for sale until publication is certified.",
     image: productMedia["rosello-25"] ?? familyMedia.baklawa,
     ...pending,
   },
@@ -56,8 +55,7 @@ export const designCollectionFamilies: Collection[] = [
     slug: "khatamband",
     name: "Khatamband",
     kicker: "Design family",
-    description:
-      "Khatamband wood-inlay presentation. Metadata scaffold only — no live offers.",
+    description: "Khatamband wood-inlay presentation. Metadata scaffold only — no live offers.",
     image: productMedia["crownmate"] ?? brandMedia.giftBanner,
     ...pending,
   },
