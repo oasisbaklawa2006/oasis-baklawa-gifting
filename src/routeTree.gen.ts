@@ -16,6 +16,7 @@ import { Route as BaklawaRouteImport } from './routes/baklawa'
 import { Route as BuildAGiftRouteImport } from './routes/build-a-gift'
 import { Route as BuildYourBoxRouteImport } from './routes/build-your-box'
 import { Route as BusinessRouteImport } from './routes/business'
+import { Route as CafeLocalPickupRouteImport } from './routes/cafe-local-pickup'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -88,6 +89,11 @@ const BuildYourBoxRoute = BuildYourBoxRouteImport.update({
 const BusinessRoute = BusinessRouteImport.update({
   id: '/business',
   path: '/business',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CafeLocalPickupRoute = CafeLocalPickupRouteImport.update({
+  id: '/cafe-local-pickup',
+  path: '/cafe-local-pickup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -291,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/build-a-gift': typeof BuildAGiftRoute
   '/build-your-box': typeof BuildYourBoxRoute
   '/business': typeof BusinessRoute
+  '/cafe-local-pickup': typeof CafeLocalPickupRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -338,6 +345,7 @@ export interface FileRoutesByTo {
   '/build-a-gift': typeof BuildAGiftRoute
   '/build-your-box': typeof BuildYourBoxRoute
   '/business': typeof BusinessRoute
+  '/cafe-local-pickup': typeof CafeLocalPickupRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -386,6 +394,7 @@ export interface FileRoutesById {
   '/build-a-gift': typeof BuildAGiftRoute
   '/build-your-box': typeof BuildYourBoxRoute
   '/business': typeof BusinessRoute
+  '/cafe-local-pickup': typeof CafeLocalPickupRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -435,6 +444,7 @@ export interface FileRouteTypes {
     | '/build-a-gift'
     | '/build-your-box'
     | '/business'
+    | '/cafe-local-pickup'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -482,6 +492,7 @@ export interface FileRouteTypes {
     | '/build-a-gift'
     | '/build-your-box'
     | '/business'
+    | '/cafe-local-pickup'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -529,6 +540,7 @@ export interface FileRouteTypes {
     | '/build-a-gift'
     | '/build-your-box'
     | '/business'
+    | '/cafe-local-pickup'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -577,6 +589,7 @@ export interface RootRouteChildren {
   BuildAGiftRoute: typeof BuildAGiftRoute
   BuildYourBoxRoute: typeof BuildYourBoxRoute
   BusinessRoute: typeof BusinessRoute
+  CafeLocalPickupRoute: typeof CafeLocalPickupRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
@@ -666,6 +679,13 @@ declare module '@tanstack/react-router' {
       path: '/business'
       fullPath: '/business'
       preLoaderRoute: typeof BusinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cafe-local-pickup': {
+      id: '/cafe-local-pickup'
+      path: '/cafe-local-pickup'
+      fullPath: '/cafe-local-pickup'
+      preLoaderRoute: typeof CafeLocalPickupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -945,6 +965,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuildAGiftRoute: BuildAGiftRoute,
   BuildYourBoxRoute: BuildYourBoxRoute,
   BusinessRoute: BusinessRoute,
+  CafeLocalPickupRoute: CafeLocalPickupRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,

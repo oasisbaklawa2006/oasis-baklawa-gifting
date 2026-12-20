@@ -57,6 +57,8 @@ export type Category = {
   image: { src: string; alt: string };
 };
 
+export type CollectionPublicationStatus = "live" | "pending-core-publication";
+
 export type Collection = {
   id: string;
   slug: string;
@@ -64,6 +66,8 @@ export type Collection = {
   kicker: string;
   description: string;
   image: { src: string; alt: string };
+  /** When pending, the UI must not imply live stock or prices. */
+  publicationStatus?: CollectionPublicationStatus;
 };
 
 export type Store = {

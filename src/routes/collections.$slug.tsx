@@ -1,11 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
+import { CatalogImage } from "@/components/oasis/catalog-image";
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
 import { ProductCard } from "@/components/oasis/product-card";
 import { SectionHeading } from "@/components/oasis/section-heading";
 import { EmptyState } from "@/components/oasis/states";
 import { Button } from "@/components/ui/button";
 import { collections, getProductsByCollection } from "@/data/catalog";
+import { isCollectionPublished } from "@/data/collection-families";
 import type { Collection, Product } from "@/data/types";
 
 export const Route = createFileRoute("/collections/$slug")({
@@ -25,10 +27,12 @@ export const Route = createFileRoute("/collections/$slug")({
     }
     const { collection } = loaderData;
     const description = collection.description;
+    const pending = !isCollectionPublished(collection);
     return {
       meta: [
         { title: `${collection.name} — Oasis Baklawa` },
         { name: "description", content: description },
+        ...(pending ? [{ name: "robots", content: "noindex, follow" as const }] : []),
         { property: "og:title", content: `${collection.name} — Oasis Baklawa` },
         { property: "og:description", content: description },
       ],
@@ -59,6 +63,7 @@ function CollectionPage() {
     collection: Collection;
     items: Product[];
   };
+  const published = isCollectionPublished(collection);
 
   return (
     <div className="pb-20">
@@ -80,13 +85,21 @@ function CollectionPage() {
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
               {collection.description}
             </p>
+            {!published ? (
+              <p
+                className="mt-5 rounded-sm border border-border bg-canvas px-4 py-3 text-sm text-muted-foreground"
+                role="status"
+              >
+                Design-family scaffold only. Product membership and photography will appear after
+                Core / AI Studio catalogue publication — no live offers are implied.
+              </p>
+            ) : null}
           </div>
-          <img
+          <CatalogImage
             src={collection.image.src}
             alt={collection.image.alt}
             width={1200}
             height={900}
-            decoding="async"
             className="aspect-[4/3] w-full rounded-sm object-cover"
           />
         </div>
@@ -94,7 +107,11 @@ function CollectionPage() {
 
       <section className="container-oasis mt-14">
         <SectionHeading
-          title={`${items.length} ${items.length === 1 ? "product" : "products"}`}
+          title={
+            published
+              ? `${items.length} ${items.length === 1 ? "product" : "products"}`
+              : "Publication pending"
+          }
           action={
             <Button variant="outline" asChild>
               <Link to="/shop">Shop everything</Link>
