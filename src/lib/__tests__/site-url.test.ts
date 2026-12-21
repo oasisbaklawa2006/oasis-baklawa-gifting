@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { canonicalLinks, isIndexableSitePath, normalizePath, siteUrl } from "../site-url";
+import {
+  canonicalLinks,
+  hasBuildTimeSiteOrigin,
+  isIndexableSitePath,
+  normalizePath,
+  publicSeoSitemapUrl,
+  sitemapEntryUrl,
+  siteUrl,
+} from "../site-url";
 
 describe("normalizePath", () => {
   it("keeps the root path", () => {
@@ -119,5 +127,37 @@ describe("shared SEO sitemap indexability", () => {
     for (const path of ["/", "/shop", "/collections/signature", "/journal", "/about"]) {
       expect(isIndexableSitePath(path)).toBe(true);
     }
+  });
+
+  it("excludes pending café pickup and fixture product routes from the sitemap index", () => {
+    expect(isIndexableSitePath("/cafe-local-pickup")).toBe(false);
+  });
+});
+
+describe("SEO publication guards", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("omits sitemap and robots URLs without a build-time origin", () => {
+    vi.stubEnv("VITE_SITE_URL", "");
+    expect(hasBuildTimeSiteOrigin()).toBe(false);
+    expect(publicSeoSitemapUrl()).toBeNull();
+    expect(sitemapEntryUrl("/shop")).toBeNull();
+    vi.stubEnv("SITE_URL", "https://runtime-only.example.invalid");
+    const preview = "https://preview.example.invalid/shop";
+    expect(publicSeoSitemapUrl(preview)).toBeNull();
+    expect(sitemapEntryUrl("/shop", preview)).toBeNull();
+  });
+
+  it("emits absolute sitemap entries on the approved build-time origin", () => {
+    vi.stubEnv("VITE_SITE_URL", "https://approved.example.invalid");
+    expect(hasBuildTimeSiteOrigin()).toBe(true);
+    expect(publicSeoSitemapUrl("https://preview.example.invalid")).toBe(
+      "https://approved.example.invalid/sitemap.xml",
+    );
+    expect(sitemapEntryUrl("/shop", "https://preview.example.invalid")).toBe(
+      "https://approved.example.invalid/shop",
+    );
+    expect(sitemapEntryUrl("/shop")).toBe("https://approved.example.invalid/shop");
+    expect(sitemapEntryUrl("/cafe-local-pickup")).toBeNull();
   });
 });

@@ -4,6 +4,7 @@ import giftBox from "@/assets/product-giftbox.jpg";
 import craftFilo from "@/assets/craft-filo.jpg";
 
 import { extraCategories, extraSeeds, type ProductSeed } from "./catalog-extra";
+import { designCollectionFamilies } from "./collection-families";
 import { brandMedia, familyMedia, productMedia, topSellerSlugs } from "./brand";
 import type { Category, Collection, Money, Product } from "./types";
 
@@ -47,7 +48,7 @@ export const categories: Category[] = [
   },
 ];
 
-export const collections: Collection[] = [
+const liveCollections: Collection[] = [
   {
     id: "col-signature",
     slug: "signature",
@@ -55,6 +56,7 @@ export const collections: Collection[] = [
     kicker: "House classics",
     description: "The pieces the kitchen is known for, made to a fixed recipe every day.",
     image: familyMedia.baklawa,
+    publicationStatus: "live",
   },
   {
     id: "col-gifting",
@@ -63,6 +65,7 @@ export const collections: Collection[] = [
     kicker: "Occasion-led",
     description: "Boxed selections sized for festivals, hosting and thank-yous.",
     image: brandMedia.giftBanner,
+    publicationStatus: "live",
   },
   {
     id: "col-seasonal",
@@ -71,6 +74,7 @@ export const collections: Collection[] = [
     kicker: "Seasonal",
     description: "Limited runs and recent additions from the kitchen.",
     image: familyMedia.chocolates,
+    publicationStatus: "live",
   },
   {
     id: "col-corporate",
@@ -79,8 +83,12 @@ export const collections: Collection[] = [
     kicker: "For business",
     description: "Volume-friendly formats with consistent presentation.",
     image: productMedia["crownmate"]!,
+    publicationStatus: "live",
   },
 ];
+
+/** Browseable collections — live fixtures plus pending design-family scaffolds. */
+export const collections: Collection[] = [...liveCollections, ...designCollectionFamilies];
 
 const seeds: ProductSeed[] = [
   {
@@ -110,13 +118,7 @@ const seeds: ProductSeed[] = [
     ],
     variants: [
       { id: "v-250", label: "250 g", price: inr(650), availability: "in-stock" },
-      {
-        id: "v-500",
-        label: "500 g",
-        price: inr(1200),
-        compareAtPrice: inr(1300),
-        availability: "in-stock",
-      },
+      { id: "v-500", label: "500 g", price: inr(1200), availability: "in-stock" },
       { id: "v-1000", label: "1 kg", price: inr(2300), availability: "made-to-order" },
     ],
     image: { src: heroBaklawa, alt: "Signature pistachio baklawa arranged on a wooden tray" },
@@ -236,13 +238,7 @@ const seeds: ProductSeed[] = [
     details: [{ label: "Presentation", value: "Rigid box, ribbon" }],
     variants: [
       { id: "v-small", label: "Box of 12", price: inr(950), availability: "in-stock" },
-      {
-        id: "v-large",
-        label: "Box of 24",
-        price: inr(1750),
-        compareAtPrice: inr(1900),
-        availability: "in-stock",
-      },
+      { id: "v-large", label: "Box of 24", price: inr(1750), availability: "in-stock" },
     ],
     image: { src: giftBox, alt: "Baklawa gift box tied with a ribbon" },
   },

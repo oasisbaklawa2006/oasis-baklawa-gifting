@@ -3,7 +3,7 @@ import type {} from "@tanstack/react-start";
 
 import { articles } from "@/data/journal";
 
-import { isIndexableSitePath, siteUrl } from "@/lib/site-url";
+import { isIndexableSitePath, sitemapEntryUrl } from "@/lib/site-url";
 
 interface SitemapEntry {
   path: string;
@@ -49,17 +49,20 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Exclude noindex/personal paths even if accidentally added above later.
         const urls = entries
           .filter((entry) => isIndexableSitePath(entry.path))
-          .map((e) =>
-            [
+          .map((e) => {
+            const loc = sitemapEntryUrl(e.path, request.url);
+            if (!loc) return null;
+            return [
               `  <url>`,
-              `    <loc>${siteUrl(e.path, request.url)}</loc>`,
+              `    <loc>${loc}</loc>`,
               e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
               e.priority ? `    <priority>${e.priority}</priority>` : null,
               `  </url>`,
             ]
               .filter(Boolean)
-              .join("\n"),
-          );
+              .join("\n");
+          })
+          .filter((block): block is string => Boolean(block));
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,

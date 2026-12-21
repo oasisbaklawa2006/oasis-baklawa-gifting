@@ -21,8 +21,9 @@ import {
 } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { categoriesAll as categories, dietaryOptions, occasions, products } from "@/data/catalog";
+import { CAFE_LOCAL_PICKUP_CHANNEL, cafeLocalPickupStub } from "@/data/collection-families";
 
-type ShopSearch = { category?: string; collection?: string };
+type ShopSearch = { category?: string; collection?: string; channel?: string };
 
 export const Route = createFileRoute("/shop")({
   loader: async () => {
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/shop")({
   validateSearch: (search: Record<string, unknown>): ShopSearch => ({
     ...(typeof search["category"] === "string" ? { category: search["category"] } : {}),
     ...(typeof search["collection"] === "string" ? { collection: search["collection"] } : {}),
+    ...(typeof search["channel"] === "string" ? { channel: search["channel"] } : {}),
   }),
   head: () => ({
     meta: [
@@ -171,7 +173,11 @@ function ShopPage() {
   const toggle = (list: string[], setList: (v: string[]) => void, value: string) =>
     setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
+  const cafePickupStub = search.channel === CAFE_LOCAL_PICKUP_CHANNEL;
+
   const results = useMemo(() => {
+    if (cafePickupStub) return [];
+
     const categoryId = categories.find((c) => c.slug === categorySlug)?.id;
 
     const filtered = products.filter((product) => {
@@ -186,7 +192,7 @@ function ShopPage() {
     const sorted = [...filtered];
     if (sort === "name") sorted.sort((a, b) => a.name.localeCompare(b.name));
     return sorted;
-  }, [categorySlug, selectedOccasions, selectedDietary, sort]);
+  }, [cafePickupStub, categorySlug, selectedOccasions, selectedDietary, sort]);
 
   const reset = () => {
     setCategorySlug(null);
@@ -221,11 +227,25 @@ function ShopPage() {
           The range
         </p>
         <h1 className="mt-4 max-w-2xl text-4xl leading-tight md:text-[3rem]">
-          Baklawa, Arabic sweets and gifting
+          {cafePickupStub ? cafeLocalPickupStub.label : "Baklawa, Arabic sweets and gifting"}
         </h1>
         <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-muted-foreground">
-          Explore baklawa, Arabic dates, chocolates, fusion sweets, nuts and boxed gifting.
+          {cafePickupStub
+            ? cafeLocalPickupStub.description
+            : "Explore baklawa, Arabic dates, chocolates, fusion sweets, nuts and boxed gifting."}
         </p>
+        {cafePickupStub ? (
+          <p
+            className="mt-6 max-w-2xl rounded-sm border border-border bg-premium px-5 py-4 text-sm leading-relaxed text-muted-foreground"
+            role="status"
+          >
+            Filter stub: no café SKUs are listed until Core / AI Studio publication.{" "}
+            <Link to="/cafe-local-pickup" className="link-underline">
+              Read the channel note
+            </Link>
+            .
+          </p>
+        ) : null}
       </section>
 
       <div className="container-oasis pb-8">
@@ -301,11 +321,23 @@ function ShopPage() {
 
             {results.length === 0 ? (
               <div className="mt-10">
-                <EmptyState
-                  title="Nothing matches those filters"
-                  description="Clear a filter to see more of the range."
-                  action={<Button onClick={reset}>Reset filters</Button>}
-                />
+                {cafePickupStub ? (
+                  <EmptyState
+                    title="Café products are pending publication"
+                    description="The café pickup range will appear after it is published."
+                    action={
+                      <Link to="/shop" search={{}} className="link-underline">
+                        Browse the general range
+                      </Link>
+                    }
+                  />
+                ) : (
+                  <EmptyState
+                    title="Nothing matches those filters"
+                    description="Clear a filter to see more of the range."
+                    action={<Button onClick={reset}>Reset filters</Button>}
+                  />
+                )}
               </div>
             ) : (
               <>

@@ -10,6 +10,11 @@ describe("robots.txt", () => {
     expect(isAbsoluteUrl("/sitemap.xml")).toBe(false);
   });
 
+  it("omits the sitemap line when no absolute URL is configured", () => {
+    const txt = buildRobotsTxt(undefined);
+    expect(txt).not.toContain("Sitemap:");
+  });
+
   it("keeps the existing crawl rules unchanged", () => {
     const txt = buildRobotsTxt("https://x.invalid/sitemap.xml");
     for (const agent of ["Googlebot", "Bingbot", "Twitterbot", "facebookexternalhit"]) {

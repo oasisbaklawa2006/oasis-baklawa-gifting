@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { CatalogImage } from "@/components/oasis/catalog-image";
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
 import { SectionHeading } from "@/components/oasis/section-heading";
 import { NewsletterModule } from "@/components/oasis/newsletter";
 import { collections, getProductsByCollection } from "@/data/catalog";
+import { isCollectionPublished } from "@/data/collection-families";
 
 export const Route = createFileRoute("/collections/")({
   head: () => ({
@@ -40,6 +42,7 @@ function CollectionsPage() {
         <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2">
           {collections.map((collection, i) => {
             const count = getProductsByCollection(collection.id).length;
+            const published = isCollectionPublished(collection);
             return (
               <article key={collection.id} className="group">
                 <Link
@@ -47,15 +50,16 @@ function CollectionsPage() {
                   params={{ slug: collection.slug }}
                   className="block overflow-hidden rounded-sm bg-premium"
                 >
-                  <img
-                    src={collection.image.src}
-                    alt={collection.image.alt}
-                    width={1200}
-                    height={800}
-                    loading={i < 2 ? "eager" : "lazy"}
-                    decoding="async"
-                    className="aspect-[3/2] size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.03]"
-                  />
+                  <div className="aspect-[3/2] size-full">
+                    <CatalogImage
+                      src={collection.image.src}
+                      alt={collection.image.alt}
+                      width={1200}
+                      height={800}
+                      loading={i < 2 ? "eager" : "lazy"}
+                      className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </Link>
                 <p className="eyebrow mt-5">{collection.kicker}</p>
                 <h2 className="mt-2 font-display text-2xl">
@@ -71,7 +75,9 @@ function CollectionsPage() {
                   {collection.description}
                 </p>
                 <p className="mt-3 text-[0.75rem] uppercase tracking-[0.12em] text-driftwood">
-                  {count} {count === 1 ? "product" : "products"}
+                  {published
+                    ? `${count} ${count === 1 ? "product" : "products"}`
+                    : "Pending Core / AI Studio publication"}
                 </p>
               </article>
             );

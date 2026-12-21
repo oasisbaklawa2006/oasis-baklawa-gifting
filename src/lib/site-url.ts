@@ -26,12 +26,20 @@ function parseOrigin(raw: string): string {
 }
 
 /** Origin baked in at BUILD time (`VITE_SITE_URL`). Identical in the server and client bundles. */
-function buildTimeOrigin(): string {
+export function buildTimeSiteOrigin(): string {
   const fromVite =
     typeof import.meta !== "undefined" && import.meta.env
       ? (import.meta.env["VITE_SITE_URL"] as string | undefined)
       : undefined;
   return parseOrigin(fromVite ?? "");
+}
+
+/** @deprecated use {@link buildTimeSiteOrigin} */
+const buildTimeOrigin = buildTimeSiteOrigin;
+
+/** True when an approved production origin is baked into the client bundle at build time. */
+export function hasBuildTimeSiteOrigin(): boolean {
+  return buildTimeSiteOrigin().length > 0;
 }
 
 /** Configured origin from env, normalized (no trailing slash). Empty when unset. */
@@ -109,6 +117,7 @@ const nonCanonicalPaths = new Set([
   "/shipping",
   "/track-order",
   "/wishlist",
+  "/cafe-local-pickup",
 ]);
 
 /**
@@ -135,6 +144,22 @@ export function isIndexableSitePath(path: string): boolean {
  *    canonical, and a root-relative canonical is not what crawlers are told to expect.
  * Query strings and fragments are excluded.
  */
+/** Absolute sitemap URL for robots.txt — omitted when `VITE_SITE_URL` is unset (preview hosts). */
+export function publicSeoSitemapUrl(_requestUrl?: string): string | null {
+  const origin = buildTimeSiteOrigin();
+  return origin ? `${origin}/sitemap.xml` : null;
+}
+
+/**
+ * Sitemap `<loc>` values should be absolute on the approved production origin.
+ * Returns null when only a root-relative URL would be emitted (fail-closed for SEO).
+ */
+export function sitemapEntryUrl(path: string, _requestUrl?: string): string | null {
+  const origin = buildTimeSiteOrigin();
+  if (!origin || !isIndexableSitePath(path)) return null;
+  return `${origin}${normalizePath(path)}`;
+}
+
 export function canonicalLinks(path: string): { rel: "canonical"; href: string }[] {
   const origin = buildTimeOrigin();
   if (!origin) return [];
