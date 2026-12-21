@@ -52,7 +52,9 @@ export function CatalogImage({
       loading={loading}
       decoding="async"
       className={className}
-      onError={() => { setFailedSrc(src); }}
+      onError={() => {
+        setFailedSrc(src);
+      }}
     />
   );
 }

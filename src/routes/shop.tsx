@@ -325,7 +325,11 @@ function ShopPage() {
                   <EmptyState
                     title="Café products are pending publication"
                     description="The café pickup range will appear after it is published."
-                    action={<Link to="/shop" search={{}} className="link-underline">Browse the general range</Link>}
+                    action={
+                      <Link to="/shop" search={{}} className="link-underline">
+                        Browse the general range
+                      </Link>
+                    }
                   />
                 ) : (
                   <EmptyState
