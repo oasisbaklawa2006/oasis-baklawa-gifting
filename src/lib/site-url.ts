@@ -145,19 +145,19 @@ export function isIndexableSitePath(path: string): boolean {
  * Query strings and fragments are excluded.
  */
 /** Absolute sitemap URL for robots.txt — omitted when `VITE_SITE_URL` is unset (preview hosts). */
-export function publicSeoSitemapUrl(requestUrl?: string): string | null {
-  const href = siteUrl("/sitemap.xml", requestUrl);
-  return /^https?:\/\//i.test(href) ? href : null;
+export function publicSeoSitemapUrl(_requestUrl?: string): string | null {
+  const origin = buildTimeSiteOrigin();
+  return origin ? `${origin}/sitemap.xml` : null;
 }
 
 /**
  * Sitemap `<loc>` values should be absolute on the approved production origin.
  * Returns null when only a root-relative URL would be emitted (fail-closed for SEO).
  */
-export function sitemapEntryUrl(path: string, requestUrl?: string): string | null {
-  if (!isIndexableSitePath(path)) return null;
-  const href = siteUrl(path, requestUrl);
-  return /^https?:\/\//i.test(href) ? href : null;
+export function sitemapEntryUrl(path: string, _requestUrl?: string): string | null {
+  const origin = buildTimeSiteOrigin();
+  if (!origin || !isIndexableSitePath(path)) return null;
+  return `${origin}${normalizePath(path)}`;
 }
 
 export function canonicalLinks(path: string): { rel: "canonical"; href: string }[] {
