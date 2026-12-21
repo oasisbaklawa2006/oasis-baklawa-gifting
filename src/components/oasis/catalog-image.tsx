@@ -25,7 +25,8 @@ export function CatalogImage({
   className,
   fallbackClassName,
 }: Props) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = failedSrc !== null && failedSrc === src;
 
   if (!src || failed) {
     return (
@@ -51,7 +52,7 @@ export function CatalogImage({
       loading={loading}
       decoding="async"
       className={className}
-      onError={() => { setFailed(true); }}
+      onError={() => { setFailedSrc(src); }}
     />
   );
 }
