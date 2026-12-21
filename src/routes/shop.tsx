@@ -321,11 +321,19 @@ function ShopPage() {
 
             {results.length === 0 ? (
               <div className="mt-10">
-                <EmptyState
-                  title="Nothing matches those filters"
-                  description="Clear a filter to see more of the range."
-                  action={<Button onClick={reset}>Reset filters</Button>}
-                />
+                {cafePickupStub ? (
+                  <EmptyState
+                    title="Café products are pending publication"
+                    description="The café pickup range will appear after it is published."
+                    action={<Link to="/shop" search={{}} className="link-underline">Browse the general range</Link>}
+                  />
+                ) : (
+                  <EmptyState
+                    title="Nothing matches those filters"
+                    description="Clear a filter to see more of the range."
+                    action={<Button onClick={reset}>Reset filters</Button>}
+                  />
+                )}
               </div>
             ) : (
               <>
