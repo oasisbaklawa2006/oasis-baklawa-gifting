@@ -142,12 +142,21 @@ describe("SEO publication guards", () => {
     expect(hasBuildTimeSiteOrigin()).toBe(false);
     expect(publicSeoSitemapUrl()).toBeNull();
     expect(sitemapEntryUrl("/shop")).toBeNull();
+    vi.stubEnv("SITE_URL", "https://runtime-only.example.invalid");
+    const preview = "https://preview.example.invalid/shop";
+    expect(publicSeoSitemapUrl(preview)).toBeNull();
+    expect(sitemapEntryUrl("/shop", preview)).toBeNull();
   });
 
   it("emits absolute sitemap entries on the approved build-time origin", () => {
     vi.stubEnv("VITE_SITE_URL", "https://approved.example.invalid");
     expect(hasBuildTimeSiteOrigin()).toBe(true);
-    expect(publicSeoSitemapUrl()).toBe("https://approved.example.invalid/sitemap.xml");
+    expect(publicSeoSitemapUrl("https://preview.example.invalid")).toBe(
+      "https://approved.example.invalid/sitemap.xml",
+    );
+    expect(sitemapEntryUrl("/shop", "https://preview.example.invalid")).toBe(
+      "https://approved.example.invalid/shop",
+    );
     expect(sitemapEntryUrl("/shop")).toBe("https://approved.example.invalid/shop");
     expect(sitemapEntryUrl("/cafe-local-pickup")).toBeNull();
   });
