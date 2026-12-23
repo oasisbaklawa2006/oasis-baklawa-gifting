@@ -13,6 +13,8 @@
  * duplicate. No customer-facing success is shown unless the write succeeded.
  */
 
+import type { LeadInput } from "./leads.functions";
+import { boundAttribution } from "./marketing/attribution-limits";
 import { leadsRepository } from "./persistence/index.server";
 import { dedupeKey } from "./persistence/memory-repositories";
 import type {
@@ -25,6 +27,33 @@ import type {
 
 export type { LeadDraft, LeadKind, LeadRecord, LeadSyncState, SaveLeadOutcome };
 export { dedupeKey };
+
+const ENQUIRY_KINDS: LeadKind[] = ["corporate", "wedding", "contact", "partnership"];
+
+/**
+ * The stored form of a submission. For an enquiry it must be identical on every retry
+ * of the same submission id, because Core permanently refuses a changed payload.
+ */
+export function toLeadDraft(data: LeadInput, now = new Date()): LeadDraft {
+  const submissionId = ENQUIRY_KINDS.includes(data.kind) ? data.submissionId : undefined;
+  return {
+    kind: data.kind,
+    ...(submissionId ? { submissionId } : {}),
+    ...(data.email ? { email: data.email.trim().toLowerCase() } : {}),
+    ...(data.phone ? { phone: data.phone } : {}),
+    ...(data.name ? { name: data.name } : {}),
+    ...(data.company ? { company: data.company } : {}),
+    ...(data.message ? { message: data.message } : {}),
+    attribution: boundAttribution(data.attribution ?? {}),
+    consent: {
+      marketing: data.marketingConsent,
+      // No consent given means no consent time to record. A fresh time here made every
+      // retry look like a different enquiry.
+      timestamp: data.marketingConsent ? (data.consentAt ?? now.toISOString()) : null,
+    },
+    source: data.source,
+  };
+}
 
 export async function saveLead(draft: LeadDraft): Promise<SaveLeadOutcome> {
   const repository = leadsRepository();

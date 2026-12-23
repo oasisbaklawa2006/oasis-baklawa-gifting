@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MAX_BRIEF_LENGTH } from "@/lib/marketing/enquiry-message";
 import { useLeadForm } from "@/lib/marketing/use-lead-form";
 
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
@@ -52,6 +53,7 @@ function ContactPage() {
     kind: "contact",
     source: "contact-page",
     event: "contact",
+    details: [{ field: "topic", label: "Topic" }],
     successMessage: "Thank you — your message is with our team and we’ll reply by email.",
     failureMessage: "We couldn’t send your message just now. Please try again, or call us.",
   });
@@ -79,6 +81,7 @@ function ContactPage() {
                 <Input
                   id="c-name"
                   name="name"
+                  maxLength={120}
                   autoComplete="name"
                   required
                   className="h-11 bg-background"
@@ -103,6 +106,8 @@ function ContactPage() {
                 <Input
                   id="c-phone"
                   name="phone"
+                  minLength={6}
+                  maxLength={24}
                   type="tel"
                   autoComplete="tel"
                   className="h-11 bg-background"
@@ -128,7 +133,14 @@ function ContactPage() {
 
             <div className="grid gap-2">
               <Label htmlFor="c-message">Message</Label>
-              <Textarea id="c-message" name="message" rows={6} required className="bg-background" />
+              <Textarea
+                id="c-message"
+                name="message"
+                maxLength={MAX_BRIEF_LENGTH}
+                rows={6}
+                required
+                className="bg-background"
+              />
             </div>
 
             <p aria-live="polite" className="text-xs text-muted-foreground">

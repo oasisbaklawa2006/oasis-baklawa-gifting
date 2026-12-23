@@ -14,6 +14,7 @@ import { submitLead, type LeadResult, type LEAD_KINDS } from "@/lib/leads.functi
 import { approvedAttributionFields, readAttribution } from "./attribution";
 import { leadConfirmation } from "./lead-confirmation";
 import { track } from "./dispatch";
+import { composeEnquiryMessage, type EnquiryDetail } from "./enquiry-message";
 import type { EventName } from "./events";
 
 type LeadKind = (typeof LEAD_KINDS)[number];
@@ -23,10 +24,8 @@ type Options = {
   /** Where on the site the capture happened, e.g. "footer-newsletter". */
   source: string;
   event: EventName;
-  /** Extra form fields kept as restrained profile properties. */
-  properties?: string[];
-  /** Fields combined into the message body. */
-  messageFields?: string[];
+  /** Extra form fields delivered to the team as labelled lines in the message. */
+  details?: EnquiryDetail[];
   successMessage: string;
   /** Shown when nothing could be stored — never a false success. */
   failureMessage: string;
@@ -55,15 +54,7 @@ export function useLeadForm(options: Options): LeadFormState {
       const form = formEvent.currentTarget;
       const data = new FormData(form);
 
-      const properties: Record<string, string> = {};
-      for (const field of options.properties ?? []) {
-        const value = str(data.get(field));
-        if (value) properties[field] = value;
-      }
-
-      const messageParts = (options.messageFields ?? ["message", "brief"])
-        .map((field) => str(data.get(field)))
-        .filter((value): value is string => Boolean(value));
+      const message = composeEnquiryMessage(data, options.details);
 
       const isEnquiry = ["corporate", "wedding", "contact", "partnership"].includes(options.kind);
 
@@ -74,11 +65,10 @@ export function useLeadForm(options: Options): LeadFormState {
         ...(str(data.get("phone")) ? { phone: str(data.get("phone"))! } : {}),
         ...(str(data.get("name")) ? { name: str(data.get("name"))! } : {}),
         ...(str(data.get("company")) ? { company: str(data.get("company"))! } : {}),
-        ...(messageParts.length ? { message: messageParts.join("\n\n") } : {}),
+        ...(message ? { message } : {}),
         source: options.source,
         marketingConsent: options.kind === "newsletter",
         attribution: approvedAttributionFields(readAttribution()),
-        ...(Object.keys(properties).length ? { properties } : {}),
       };
 
       // A retry may reuse an ID only for the exact same submitted data.
