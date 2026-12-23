@@ -11,6 +11,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { MAX_MESSAGE_LENGTH } from "@/lib/marketing/enquiry-message";
 import { staffStatusMiddleware } from "@/lib/staff-access-middleware";
 
 export const LEAD_KINDS = [
@@ -29,10 +30,12 @@ const schema = z.object({
   phone: z.string().min(6).max(24).optional(),
   name: z.string().max(120).optional(),
   company: z.string().max(160).optional(),
-  message: z.string().max(2000).optional(),
+  message: z.string().max(MAX_MESSAGE_LENGTH).optional(),
   /** Where on the site the capture happened, e.g. "footer-newsletter". */
   source: z.string().min(2).max(80),
   marketingConsent: z.boolean(),
+  /** When consent was given. An enquiry with consent needs it so retries stay identical. */
+  consentAt: z.iso.datetime().optional(),
   /** Approved, non-identifying campaign fields only. */
   attribution: z.record(z.string(), z.string()).optional(),
   /** Restrained profile properties (occasion, product family, recipient band). */
@@ -55,27 +58,16 @@ export const submitLead = createServerFn({ method: "POST" })
     ) {
       return { status: "invalid", reason: "An enquiry submission identifier is required." };
     }
+    if (data.submissionId && data.marketingConsent && !data.consentAt) {
+      return { status: "invalid", reason: "The time consent was given is required." };
+    }
     if (!data.email && !data.phone) {
       return { status: "invalid", reason: "An email address or phone number is required." };
     }
 
-    const { markSync, saveLead } = await import("./leads.server");
+    const { markSync, saveLead, toLeadDraft } = await import("./leads.server");
 
-    const outcome = await saveLead({
-      kind: data.kind,
-      ...(["corporate", "wedding", "contact", "partnership"].includes(data.kind) &&
-      data.submissionId
-        ? { submissionId: data.submissionId }
-        : {}),
-      ...(data.email ? { email: data.email.trim().toLowerCase() } : {}),
-      ...(data.phone ? { phone: data.phone } : {}),
-      ...(data.name ? { name: data.name } : {}),
-      ...(data.company ? { company: data.company } : {}),
-      ...(data.message ? { message: data.message } : {}),
-      attribution: data.attribution ?? {},
-      consent: { marketing: data.marketingConsent, timestamp: new Date().toISOString() },
-      source: data.source,
-    });
+    const outcome = await saveLead(toLeadDraft(data));
 
     // Nothing stored means nothing promised.
     if (!outcome.ok) {

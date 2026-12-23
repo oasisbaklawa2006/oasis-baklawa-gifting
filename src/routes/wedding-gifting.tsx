@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MAX_BRIEF_LENGTH } from "@/lib/marketing/enquiry-message";
 import { useLeadForm } from "@/lib/marketing/use-lead-form";
 
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
@@ -60,7 +61,10 @@ function WeddingGiftingPage() {
     kind: "wedding",
     source: "wedding-gifting-page",
     event: "wedding_gifting_lead",
-    properties: ["date", "quantity"],
+    details: [
+      { field: "date", label: "Event date" },
+      { field: "quantity", label: "Approximate quantity" },
+    ],
     successMessage:
       "Thank you — your enquiry is with our gifting team. To confirm dates quickly you can also call us.",
     failureMessage: "We couldn’t send this just now. Please try again, or call us directly.",
@@ -157,7 +161,7 @@ function WeddingGiftingPage() {
             <div className="mt-5 grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="w-name">Name</Label>
-                <Input id="w-name" name="name" required autoComplete="name" />
+                <Input id="w-name" name="name" maxLength={120} required autoComplete="name" />
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="grid gap-2">
@@ -166,7 +170,14 @@ function WeddingGiftingPage() {
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="w-phone">Phone</Label>
-                  <Input id="w-phone" name="phone" type="tel" autoComplete="tel" />
+                  <Input
+                    id="w-phone"
+                    name="phone"
+                    type="tel"
+                    minLength={6}
+                    maxLength={24}
+                    autoComplete="tel"
+                  />
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -176,7 +187,13 @@ function WeddingGiftingPage() {
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="w-qty">Approximate quantity</Label>
-                  <Input id="w-qty" name="quantity" inputMode="numeric" placeholder="e.g. 150" />
+                  <Input
+                    id="w-qty"
+                    name="quantity"
+                    maxLength={60}
+                    inputMode="numeric"
+                    placeholder="e.g. 150"
+                  />
                 </div>
               </div>
               <div className="grid gap-2">
@@ -184,6 +201,7 @@ function WeddingGiftingPage() {
                 <Textarea
                   id="w-brief"
                   name="brief"
+                  maxLength={MAX_BRIEF_LENGTH}
                   rows={4}
                   placeholder="Occasions, cities, presentation preferences."
                 />

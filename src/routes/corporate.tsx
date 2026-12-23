@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Building2, Globe2, Handshake, Store, Users } from "lucide-react";
+import { MAX_BRIEF_LENGTH } from "@/lib/marketing/enquiry-message";
 import { useLeadForm } from "@/lib/marketing/use-lead-form";
 
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
@@ -82,7 +83,11 @@ function CorporatePage() {
     kind: "corporate",
     source: "corporate-page",
     event: "corporate_gifting_lead",
-    properties: ["quantity", "date"],
+    details: [
+      { field: "type", label: "Enquiry type" },
+      { field: "quantity", label: "Approximate quantity" },
+      { field: "date", label: "Required by" },
+    ],
     successMessage: "Thank you — your enquiry is with our commercial team.",
     failureMessage: "We couldn’t send this just now. Please try again, or call us directly.",
   });
@@ -189,11 +194,17 @@ function CorporatePage() {
             <div className="grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="c-company">Company</Label>
-                <Input id="c-company" name="company" required autoComplete="organization" />
+                <Input
+                  id="c-company"
+                  name="company"
+                  maxLength={160}
+                  required
+                  autoComplete="organization"
+                />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="c-name">Contact name</Label>
-                <Input id="c-name" name="name" required autoComplete="name" />
+                <Input id="c-name" name="name" maxLength={120} required autoComplete="name" />
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="grid gap-2">
@@ -202,21 +213,30 @@ function CorporatePage() {
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="c-phone">Phone</Label>
-                  <Input id="c-phone" name="phone" type="tel" autoComplete="tel" />
+                  <Input
+                    id="c-phone"
+                    name="phone"
+                    type="tel"
+                    minLength={6}
+                    maxLength={24}
+                    autoComplete="tel"
+                  />
                 </div>
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="c-type">Enquiry type</Label>
-                <Select defaultValue="corporate-gifting">
+                <Select name="type" defaultValue="Corporate gifting">
                   <SelectTrigger id="c-type">
                     <SelectValue placeholder="Select" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="corporate-gifting">Corporate gifting</SelectItem>
-                    <SelectItem value="wholesale">Wholesale &amp; retail supply</SelectItem>
-                    <SelectItem value="hospitality">Hospitality</SelectItem>
-                    <SelectItem value="distribution">Distributor / export</SelectItem>
-                    <SelectItem value="catering">Dessert catering</SelectItem>
+                    <SelectItem value="Corporate gifting">Corporate gifting</SelectItem>
+                    <SelectItem value="Wholesale & retail supply">
+                      Wholesale &amp; retail supply
+                    </SelectItem>
+                    <SelectItem value="Hospitality">Hospitality</SelectItem>
+                    <SelectItem value="Distributor / export">Distributor / export</SelectItem>
+                    <SelectItem value="Dessert catering">Dessert catering</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -226,6 +246,7 @@ function CorporatePage() {
                   <Input
                     id="c-qty"
                     name="quantity"
+                    maxLength={60}
                     inputMode="numeric"
                     placeholder="e.g. 250 boxes"
                   />
@@ -240,6 +261,7 @@ function CorporatePage() {
                 <Textarea
                   id="c-brief"
                   name="brief"
+                  maxLength={MAX_BRIEF_LENGTH}
                   rows={4}
                   placeholder="Occasion, budget band, delivery cities."
                 />

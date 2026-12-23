@@ -1,4 +1,8 @@
+import { boundAttribution } from "./marketing/attribution-limits";
 import type { LeadRecord } from "./persistence/types";
+
+/** Core refuses bodies over 16 KiB; the margin covers PostgreSQL's own serialisation. */
+const MAX_BODY_BYTES = 15 * 1024;
 
 type EnquiryHandoff =
   { status: "skipped" } | { status: "synced" } | { status: "failed"; detail: string };
@@ -27,6 +31,18 @@ export async function sendGiftingEnquiry(
     return { status: "failed", detail: "Gifting Enquiries endpoint is misconfigured." };
   }
 
+  const enquiry = {
+    kind: record.kind,
+    email: record.email ?? null,
+    phone: record.phone ?? null,
+    name: record.name ?? null,
+    company: record.company ?? null,
+    message: record.message ?? null,
+    source: record.source,
+    consent: record.consent,
+  };
+  const enquiryBytes = new TextEncoder().encode(JSON.stringify(enquiry)).length;
+
   try {
     const response = await fetch(endpoint, {
       method: "POST",
@@ -38,15 +54,9 @@ export async function sendGiftingEnquiry(
         "idempotency-key": record.id,
       },
       body: JSON.stringify({
-        kind: record.kind,
-        email: record.email ?? null,
-        phone: record.phone ?? null,
-        name: record.name ?? null,
-        company: record.company ?? null,
-        message: record.message ?? null,
-        source: record.source,
-        consent: record.consent,
-        attribution: record.attribution,
+        ...enquiry,
+        // Rows stored before the limits were applied are trimmed here too.
+        attribution: boundAttribution(record.attribution, MAX_BODY_BYTES - enquiryBytes),
       }),
     });
     if (!response.ok) {

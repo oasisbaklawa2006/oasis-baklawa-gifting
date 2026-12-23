@@ -16,6 +16,7 @@ const required = new Map([
   ["src/components/oasis/delivery-estimator.test.ts", 2],
   ["src/lib/persistence/__tests__/repositories.test.ts", 10],
   ["src/lib/__tests__/marketing.test.ts", 11],
+  ["src/lib/gifting-enquiry-contract.test.ts", 11],
 ]);
 
 const failures = [];

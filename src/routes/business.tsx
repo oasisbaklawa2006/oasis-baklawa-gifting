@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
+import { MAX_BRIEF_LENGTH } from "@/lib/marketing/enquiry-message";
 import { useLeadForm } from "@/lib/marketing/use-lead-form";
 import { SectionHeading } from "@/components/oasis/section-heading";
 import { ProductCard } from "@/components/oasis/product-card";
@@ -52,7 +53,7 @@ function EnquiryForm() {
     kind: "corporate",
     source: "business-page",
     event: "corporate_gifting_lead",
-    messageFields: ["type", "message"],
+    details: [{ field: "type", label: "Business type" }],
     successMessage: "Your enquiry has been received and saved for our commercial team.",
     failureMessage: "We could not save your enquiry. Please try again or contact our team.",
   });
@@ -135,7 +136,7 @@ function EnquiryForm() {
           <Textarea
             id="b2b-message"
             name="message"
-            maxLength={1900}
+            maxLength={MAX_BRIEF_LENGTH}
             rows={4}
             placeholder="Volumes, formats, timelines"
             className="rounded-sm"
