@@ -13,7 +13,7 @@
  * duplicate. No customer-facing success is shown unless the write succeeded.
  */
 
-import type { LeadInput } from "./leads.functions";
+import type { LeadInput } from "./lead-input";
 import { boundAttribution } from "./marketing/attribution-limits";
 import { leadsRepository } from "./persistence/index.server";
 import { dedupeKey } from "./persistence/memory-repositories";
