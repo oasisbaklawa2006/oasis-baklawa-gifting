@@ -10,6 +10,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
+import { leadInputProblem } from "@/lib/lead-input";
 import { submitLead, type LeadResult, type LEAD_KINDS } from "@/lib/leads.functions";
 import { approvedAttributionFields, readAttribution } from "./attribution";
 import { leadConfirmation } from "./lead-confirmation";
@@ -83,6 +84,14 @@ export function useLeadForm(options: Options): LeadFormState {
         isEnquiry && submission.current
           ? { ...payload, submissionId: submission.current.id }
           : payload;
+
+      const problem = leadInputProblem(request);
+      if (problem) {
+        setStatus("error");
+        setStatusMessage(problem);
+        toast.error("Not sent", { description: problem });
+        return;
+      }
 
       setPending(true);
       void (async () => {

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createCoreEnquiryReceiver } from "@/test-support/core-enquiry-receiver";
 
 import { sendGiftingEnquiry } from "./gifting-enquiry-handoff.server";
-import type { LeadInput } from "./leads.functions";
+import { leadInputProblem, type LeadInput } from "./lead-input";
 import { saveLead, toLeadDraft } from "./leads.server";
 import {
   approvedAttributionFields,
@@ -77,6 +77,10 @@ describe("ad-click attribution never costs an enquiry", () => {
       first_gclid: "g1",
       last_gclid: "g1",
     });
+    for (const field of ["utm_medium", "dclid", "fbclid", "msclkid", "ttclid", "epik"]) {
+      expect(sent).toHaveProperty(`first_${field}`);
+      expect(sent).toHaveProperty(`last_${field}`);
+    }
   });
 
   it("delivers an enquiry whose landing page address is far over the limit", async () => {
@@ -198,5 +202,19 @@ describe("form answers reach the team", () => {
     form.set("date", "2027-01-20");
     form.set("brief", "b".repeat(MAX_BRIEF_LENGTH));
     expect(composeEnquiryMessage(form, details)!.length).toBeLessThanOrEqual(MAX_MESSAGE_LENGTH);
+  });
+});
+
+describe("a field the server would refuse", () => {
+  it.each([
+    [{ email: "test@test" }, "complete email address"],
+    [{ phone: "1234" }, "phone number"],
+    [{ message: "m".repeat(MAX_MESSAGE_LENGTH + 1) }, "shorten your message"],
+  ])("is named to the customer: %o", (change, expected) => {
+    expect(leadInputProblem({ ...input, ...change })).toContain(expected);
+  });
+
+  it("raises nothing for a valid enquiry", () => {
+    expect(leadInputProblem({ ...input, phone: "+91 98765 43210" })).toBeNull();
   });
 });

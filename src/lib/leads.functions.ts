@@ -9,40 +9,11 @@
  */
 
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 
-import { MAX_MESSAGE_LENGTH } from "@/lib/marketing/enquiry-message";
+import { leadSchema } from "@/lib/lead-input";
 import { staffStatusMiddleware } from "@/lib/staff-access-middleware";
 
-export const LEAD_KINDS = [
-  "newsletter",
-  "contact",
-  "corporate",
-  "wedding",
-  "rewards",
-  "partnership",
-] as const;
-
-const schema = z.object({
-  kind: z.enum(LEAD_KINDS),
-  submissionId: z.string().uuid().optional(),
-  email: z.string().email().optional(),
-  phone: z.string().min(6).max(24).optional(),
-  name: z.string().max(120).optional(),
-  company: z.string().max(160).optional(),
-  message: z.string().max(MAX_MESSAGE_LENGTH).optional(),
-  /** Where on the site the capture happened, e.g. "footer-newsletter". */
-  source: z.string().min(2).max(80),
-  marketingConsent: z.boolean(),
-  /** When consent was given. An enquiry with consent needs it so retries stay identical. */
-  consentAt: z.iso.datetime().optional(),
-  /** Approved, non-identifying campaign fields only. */
-  attribution: z.record(z.string(), z.string()).optional(),
-  /** Restrained profile properties (occasion, product family, recipient band). */
-  properties: z.record(z.string(), z.string()).optional(),
-});
-
-export type LeadInput = z.infer<typeof schema>;
+export { LEAD_KINDS, type LeadInput } from "@/lib/lead-input";
 
 export type LeadResult =
   | { status: "saved"; deduped: boolean; syncState: "pending_sync" | "synced" | "failed" }
@@ -50,7 +21,7 @@ export type LeadResult =
   | { status: "unavailable"; reason: string };
 
 export const submitLead = createServerFn({ method: "POST" })
-  .validator((input: unknown) => schema.parse(input))
+  .validator((input: unknown) => leadSchema.parse(input))
   .handler(async ({ data }): Promise<LeadResult> => {
     if (
       ["corporate", "wedding", "contact", "partnership"].includes(data.kind) &&
