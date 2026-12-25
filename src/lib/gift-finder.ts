@@ -115,10 +115,6 @@ export function scoreProduct(product: Product, brief: GiftBrief): number {
     const hits = RECIPIENT_WORDS[brief.recipient].filter((word) => text.includes(word)).length;
     score += hits * 2;
   }
-  if (brief.preference) {
-    const pref = PREFERENCES.find((p) => p.key === brief.preference);
-    if (pref?.match.some((word) => text.includes(word))) score += 4;
-  }
   if (brief.budget) {
     const band = BUDGETS.find((b) => b.key === brief.budget);
     const price = entryPrice(product);
@@ -133,8 +129,13 @@ export function scoreProduct(product: Product, brief: GiftBrief): number {
 
 export type GiftRecommendation = { product: Product; score: number };
 
-/** Eligible = approved (not placeholder), purchasable, and claim-compatible. */
+/**
+ * Eligible = approved (not placeholder), purchasable, claim-compatible, of the chosen taste and not above the chosen
+ * budget. Occasion and recipient only rank: they are looser hints than what someone will eat or can spend.
+ */
 export function eligibleProducts(brief: GiftBrief): Product[] {
+  const taste = PREFERENCES.find((p) => p.key === brief.preference);
+  const budget = BUDGETS.find((b) => b.key === brief.budget);
   return products.filter((product) => {
     if (product.isMock) return false;
     if (product.variants.length === 0) return false;
@@ -143,6 +144,8 @@ export function eligibleProducts(brief: GiftBrief): Product[] {
       if (!brief.requiredClaims.every((claim) => claims.includes(claim.toLowerCase())))
         return false;
     }
+    if (taste && !taste.match.some((word) => haystack(product).includes(word))) return false;
+    if (budget && entryPrice(product) > budget.max) return false;
     return true;
   });
 }

@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import {
   briefFromSearch,
+  BUDGETS,
   briefToSearch,
   eligibleProducts,
+  entryPrice,
   recommendGifts,
 } from "@/lib/gift-finder";
 
@@ -24,6 +26,26 @@ describe("gift finder", () => {
   it("filters out products without a verified claim when one is required", () => {
     const filtered = eligibleProducts({ requiredClaims: ["definitely-not-a-real-claim"] });
     expect(filtered).toHaveLength(0);
+  });
+
+  it("never suggests a gift above the chosen budget", () => {
+    for (const { key, max } of BUDGETS) {
+      const brief = { occasion: "festive", recipient: "family", budget: key } as const;
+      for (const { product } of recommendGifts(brief, 50)) {
+        expect(entryPrice(product)).toBeLessThanOrEqual(max);
+      }
+    }
+  });
+
+  it("suggests only gifts of the chosen taste", () => {
+    const names = recommendGifts({ occasion: "wedding", preference: "dates" }).map(
+      ({ product }) => product.name,
+    );
+    expect(names).toEqual(["Stuffed Date Selection"]);
+  });
+
+  it("suggests nothing rather than a different taste", () => {
+    expect(recommendGifts({ occasion: "wedding", preference: "chocolate" })).toEqual([]);
   });
 
   it("round-trips brief state through URL search params", () => {
