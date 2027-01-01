@@ -73,11 +73,16 @@ describe("stand-in photography is declared", () => {
   });
 });
 
-describe("P2-01: shorter home page", () => {
-  it("leaves story and journal to their own pages and ends on an enquiry", () => {
+describe("Home page keeps the imagery the owner asked for", () => {
+  it("shows collections, craft, production and journal, and offers an enquiry", () => {
     const home = read("src/routes/index.tsx");
-    for (const moved of ["ArticleCard", "brandStory", "brandMedia.factory", "brandMedia.craft"]) {
-      expect(home).not.toContain(moved);
+    for (const section of [
+      "CollectionCard",
+      "brandMedia.craft",
+      "brandMedia.factory",
+      "ArticleCard",
+    ]) {
+      expect(home).toContain(section);
     }
     expect(home).toContain('to="/contact"');
   });
