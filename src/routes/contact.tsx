@@ -55,7 +55,7 @@ const topics = [
 function ContactPage() {
   const { product, pack } = Route.useSearch();
   const prefill = product ? productEnquiry(product, pack) : "";
-  const [topic, setTopic] = useState(prefill ? "Gifting" : topics[0]!);
+  const [topic, setTopic] = useState(prefill ? "Gifting" : (topics[0] ?? "Other"));
   const [message, setMessage] = useState(prefill);
   const lead = useLeadForm({
     kind: "contact",
@@ -157,7 +157,9 @@ function ContactPage() {
                 id="c-message"
                 name="message"
                 value={message}
-                onChange={(event) => setMessage(event.target.value)}
+                onChange={(event) => {
+                  setMessage(event.target.value);
+                }}
                 maxLength={MAX_BRIEF_LENGTH}
                 rows={6}
                 required

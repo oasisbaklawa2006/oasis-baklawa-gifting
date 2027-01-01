@@ -331,7 +331,7 @@ function BuildYourBoxPage() {
                 count,
               })),
               finishes: [
-                `Ribbon: ${ribbonColours.find((colour) => colour.id === ribbon)!.name}`,
+                `Ribbon: ${ribbonColours.find((colour) => colour.id === ribbon)?.name ?? ribbon}`,
                 ...hamperExtras
                   .filter((extra) => extras.includes(extra.id))
                   .map((extra) => `Extra: ${extra.name}`),
