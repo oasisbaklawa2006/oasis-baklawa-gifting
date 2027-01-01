@@ -57,3 +57,17 @@ describe("mobile bottom navigation", () => {
     }
   });
 });
+
+describe("phone recording findings", () => {
+  it("shows the privacy banner alone, not stacked on the bottom bar", () => {
+    expect(read("src/components/oasis/consent-banner.tsx")).toContain("data-consent-banner");
+    expect(read("src/components/layout/bottom-nav.tsx")).toContain("data-bottom-nav");
+    const css = read("src/styles.css");
+    expect(css).toContain(":root:has([data-consent-banner])");
+    expect(css).toMatch(/\[data-bottom-nav\]\s*{\s*display:\s*none/);
+  });
+
+  it("does not repeat the hero headline further down the home page", () => {
+    expect(read("src/routes/index.tsx")).not.toContain("Layered by hand, finished with restraint");
+  });
+});

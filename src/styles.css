@@ -133,6 +133,15 @@
   }
 }
 
+/* The privacy banner takes the bar's place until a choice is made */
+:root:has([data-consent-banner]) {
+  --bottom-nav-h: 0px;
+}
+
+:root:has([data-consent-banner]) [data-bottom-nav] {
+  display: none;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

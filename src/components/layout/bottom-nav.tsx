@@ -16,6 +16,7 @@ export function BottomNav() {
 
   return (
     <nav
+      data-bottom-nav
       aria-label="Quick links"
       className="fixed inset-x-0 bottom-0 z-40 px-[13px] pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
     >

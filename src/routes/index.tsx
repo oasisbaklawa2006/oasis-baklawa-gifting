@@ -186,7 +186,7 @@ function HomePage() {
           <div className="max-w-xl">
             <p className="eyebrow">The art of baklawa</p>
             <h2 className="mt-4 text-3xl leading-tight md:text-[2.5rem]">
-              Layered by hand, finished with restraint
+              How a tray comes together
             </h2>
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
               Sheets of filo laid thin, brushed with clarified butter and layered before the nuts go

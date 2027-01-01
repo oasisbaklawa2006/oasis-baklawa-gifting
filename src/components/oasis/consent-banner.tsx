@@ -102,6 +102,7 @@ export function ConsentBanner({
       <div aria-hidden="true" className="h-20 sm:h-16" />
       <div
         role="region"
+        data-consent-banner
         aria-label="Privacy choices"
         className="fixed inset-x-0 bottom-[var(--bottom-nav-h)] z-50 border-t border-border bg-premium/95 backdrop-blur"
       >
