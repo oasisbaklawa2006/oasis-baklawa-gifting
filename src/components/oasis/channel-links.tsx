@@ -18,18 +18,7 @@ function ChannelItem({
   const shared =
     "group flex min-h-11 items-center justify-between gap-3 border-b border-border py-3 text-[0.875rem]";
 
-  if (!link.href) {
-    return (
-      <div className={cn(shared, "text-muted-foreground", className)}>
-        <span>
-          {link.label}
-          <span className="ml-2 text-[0.75rem] uppercase tracking-[0.14em] text-driftwood">
-            link to be added
-          </span>
-        </span>
-      </div>
-    );
-  }
+  if (!link.href) return null;
 
   return (
     <a
@@ -109,13 +98,7 @@ export function ChannelStrip() {
 export function SocialRow({ className }: { className?: string }) {
   const live = socialLinks.filter((link) => link.href);
 
-  if (live.length === 0) {
-    return (
-      <p className={cn("text-[0.75rem] uppercase tracking-[0.14em] text-driftwood", className)}>
-        Social profiles to be added
-      </p>
-    );
-  }
+  if (live.length === 0) return null;
 
   return (
     <ul className={cn("flex flex-wrap items-center gap-x-5 gap-y-2", className)}>
@@ -139,13 +122,7 @@ export function SocialRow({ className }: { className?: string }) {
 export function MarketplaceRow({ className }: { className?: string }) {
   const live = marketplaceLinks.filter((link) => link.href);
 
-  if (live.length === 0) {
-    return (
-      <p className={cn("text-[0.75rem] uppercase tracking-[0.14em] text-driftwood", className)}>
-        Marketplace listings to be added
-      </p>
-    );
-  }
+  if (live.length === 0) return null;
 
   return (
     <ul className={cn("flex flex-wrap items-center gap-x-5 gap-y-2", className)}>

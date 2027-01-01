@@ -15,6 +15,9 @@ import { redeemCartRecoveryLink } from "@/lib/cart-recovery.functions";
 import { useShop } from "@/lib/store";
 import { track } from "@/lib/analytics";
 
+import { OrderingClosed } from "@/components/oasis/ordering-closed";
+import { onlineOrderingOpen } from "@/lib/ordering";
+
 export const Route = createFileRoute("/restore-cart")({
   validateSearch: (search: Record<string, unknown>) => ({
     token: typeof search["token"] === "string" ? (search["token"] as string) : "",
@@ -32,6 +35,18 @@ export const Route = createFileRoute("/restore-cart")({
 type Phase = "checking" | "restored" | "invalid" | "unavailable";
 
 function RestoreCartPage() {
+  if (!onlineOrderingOpen) {
+    return (
+      <div className="container-oasis section-y">
+        <h1 className="sr-only">Saved basket</h1>
+        <OrderingClosed />
+      </div>
+    );
+  }
+  return <RestoreBasket />;
+}
+
+function RestoreBasket() {
   const { token } = Route.useSearch();
   const redeem = useServerFn(redeemCartRecoveryLink);
   const { replaceLines, ready } = useShop();

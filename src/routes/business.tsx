@@ -258,7 +258,7 @@ function BusinessPage() {
         <ol className="mt-12 grid gap-px border border-border bg-border md:grid-cols-4">
           {b2bProcess.map((step) => (
             <li key={step.step} className="bg-background p-6">
-              <p className="font-display text-3xl text-sand">{step.step}</p>
+              <p className="font-display text-3xl text-driftwood">{step.step}</p>
               <h3 className="mt-3 font-display text-xl">{step.title}</h3>
               <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground">
                 {step.detail}

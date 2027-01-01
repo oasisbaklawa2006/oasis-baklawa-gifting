@@ -5,15 +5,33 @@ import { brandMedia } from "@/data/brand";
 
 export function Hero() {
   return (
-    <section className="border-b border-border bg-background">
-      <div className="container-oasis grid items-center gap-10 py-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:py-20">
-        <div className="max-w-xl">
+    <section className="relative border-b border-border bg-background">
+      <figure className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[58%]">
+        <img
+          src={brandMedia.hero.src}
+          alt={brandMedia.hero.alt}
+          width={1408}
+          height={1600}
+          fetchPriority="high"
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background to-transparent lg:inset-y-0 lg:right-auto lg:h-auto lg:w-40 lg:bg-gradient-to-r"
+        />
+        <figcaption className="absolute bottom-4 right-4 rounded-full bg-background/90 px-4 py-2 text-[0.75rem] uppercase tracking-[0.14em] text-driftwood">
+          The Signature Collection
+        </figcaption>
+      </figure>
+      <div className="container-oasis relative pb-10 pt-6 lg:flex lg:min-h-[38rem] lg:items-center lg:py-20">
+        <div className="max-w-xl lg:max-w-[36%]">
           <p className="eyebrow flex items-center gap-3">
             <span className="gold-rule inline-block" aria-hidden="true" />
             Baklawa &amp; Arabic sweets
           </p>
           <h1 className="mt-5 text-[2.25rem] leading-[1.1] sm:text-5xl lg:text-[3.5rem]">
-            Layered by hand, finished with restraint
+            Layered by hand, finished with <span className="gold-accent">restraint</span>
           </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
             Fine filo, clarified butter and generous pistachio. Made in small batches and boxed with
@@ -39,26 +57,6 @@ export function Hero() {
               </dd>
             </div>
           </dl>
-        </div>
-
-        <div className="relative">
-          <div className="overflow-hidden rounded-sm bg-premium">
-            <div className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
-              <img
-                src={brandMedia.hero.src}
-                alt={brandMedia.hero.alt}
-                width={1408}
-                height={1600}
-                fetchPriority="high"
-                decoding="async"
-                className="size-full object-cover"
-              />
-            </div>
-          </div>
-          <figcaption className="mt-4 flex items-center gap-3 text-[0.75rem] uppercase tracking-[0.14em] text-driftwood">
-            <span className="gold-rule inline-block" aria-hidden="true" />
-            The Signature Collection
-          </figcaption>
         </div>
       </div>
     </section>

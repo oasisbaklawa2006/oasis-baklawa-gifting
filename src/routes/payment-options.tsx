@@ -44,8 +44,8 @@ function PaymentOptionsPage() {
         <p className="eyebrow">Payments</p>
         <h1 className="mt-3 text-3xl md:text-[2.75rem]">Ways to pay, in India and abroad</h1>
         <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">
-          Checkout is being prepared for both domestic and cross-border orders. No gateway is live
-          in this build, so nothing on this page can be charged yet.
+          Checkout is being prepared for both domestic and cross-border orders. Online payment is
+          not live yet, so nothing on this page can be charged.
         </p>
       </header>
 

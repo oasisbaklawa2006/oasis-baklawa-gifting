@@ -36,6 +36,8 @@
   --color-premium: var(--premium);
   --color-utility: var(--utility);
   --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-success: var(--success);
   --color-gold-soft: var(--gold-soft);
   --color-olive: var(--olive);
   --color-olive-soft: var(--olive-soft);
@@ -67,20 +69,34 @@
 
 :root {
   /* Authoritative brand palette */
-  --canvas: oklch(0.988 0.005 95); /* #FDFBF7 warm cream */
+  --canvas: #fbf9f6;
   --premium: oklch(0.968 0.008 92); /* #F7F4EE porcelain */
   --utility: oklch(0.976 0 0); /* #F8F8F8 */
-  --espresso: oklch(0.19 0.017 60); /* #1A120B deep espresso */
+  --espresso: #28231c;
   --olive: oklch(0.49 0.05 152); /* #4A6B53 sage green */
   --olive-soft: oklch(0.52 0.012 110); /* #6B6E64 olive grey */
-  --gold: oklch(0.71 0.083 78); /* #C5A059 metallic gold */
+  --gold: #b38c4e; /* lines and fills, never text */
+  --gold-text: #7a5a17;
+  --success: #39744f;
   --gold-soft: oklch(0.855 0.048 82);
-  --driftwood: oklch(0.585 0.03 55); /* #8D786B */
+  --driftwood: #685f54;
   --truffle: oklch(0.42 0.031 52); /* #655247 */
-  --earth: oklch(0.359 0.043 51); /* #5A3E2B */
+  --earth: #5a3e2b;
   --sand: oklch(0.845 0.036 78); /* #DCC8AF */
   --camel: oklch(0.716 0.069 66); /* #C49A6C */
-  --hairline: oklch(0.9 0.008 84);
+  --hairline: #ded2c1;
+
+  /* Champagne gold action surface (owner's button reference) */
+  --button-ink: #28231c;
+  --button-disc: #20201e;
+  --button-gold: linear-gradient(90deg, #e9cf9c 0%, #be995b 20%, #f8e1b2 50%, #bc9658 80%, #dbba81 100%);
+  --button-gold-short: linear-gradient(90deg, #cfae72 0%, #f8e1b2 27%, #bc9658 66%, #e6c68f 100%);
+
+  /* Gold headline accent: deep enough to read as text on the canvas */
+  --gold-headline: linear-gradient(100deg, #5a3e2b 0%, #7a5a17 45%, #84641c 100%);
+
+  /* Height taken by the mobile bottom navigation */
+  --bottom-nav-h: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 
   /* Semantic mapping */
   --background: var(--canvas);
@@ -89,19 +105,19 @@
   --card-foreground: var(--espresso);
   --popover: oklch(0.994 0.003 95);
   --popover-foreground: var(--espresso);
-  --primary: var(--olive);
+  --primary: var(--earth);
   --primary-foreground: oklch(0.99 0.004 95);
   --secondary: var(--premium);
   --secondary-foreground: var(--espresso);
   --muted: var(--utility);
-  --muted-foreground: oklch(0.47 0.014 60);
+  --muted-foreground: #685f54;
   --accent: var(--premium);
   --accent-foreground: var(--earth);
-  --destructive: oklch(0.512 0.153 27);
+  --destructive: #a33a32;
   --destructive-foreground: oklch(0.98 0.006 95);
   --border: var(--hairline);
   --input: var(--hairline);
-  --ring: var(--olive);
+  --ring: var(--earth);
 
   /* Radii — restrained */
   --radius-1: 2px;
@@ -114,6 +130,20 @@
   --elevation-2: 0 8px 24px -4px rgb(35 24 21 / 0.05);
 }
 
+@media (width >= 64rem) {
+  :root {
+    --bottom-nav-h: 0px;
+  }
+}
+
+/* The privacy banner takes the bar's place until a choice is made */
+:root:has([data-consent-banner]) {
+  --bottom-nav-h: 0px;
+}
+
+:root:has([data-consent-banner]) [data-bottom-nav] {
+  display: none;
+}
 
 @layer base {
   * {
@@ -183,6 +213,99 @@
   @media (width >= 80rem) {
     padding-inline: 3rem;
   }
+}
+
+/* Selected item in the bottom bar */
+@utility nav-glow {
+  background: radial-gradient(closest-side, rgb(222 179 110 / 0.38), transparent);
+}
+
+/* Main action: gold pill with a dark round icon at the trailing end */
+@utility btn-gold {
+  position: relative;
+  background-image: var(--button-gold);
+  color: var(--button-ink);
+
+  &.btn-sm {
+    background-image: var(--button-gold-short);
+  }
+
+  &:hover {
+    filter: brightness(1.04);
+  }
+
+  &:not(:has(svg), [data-plain]) {
+    padding-left: 1.5rem;
+    padding-right: 3.5rem;
+  }
+
+  &:not(:has(svg), [data-plain])::after {
+    content: "";
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    translate: 0 -50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")
+        center / 1rem no-repeat,
+      var(--button-disc);
+  }
+
+  &[data-icon="bag"]:not(:has(svg))::after {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E")
+        center / 1.125rem no-repeat,
+      var(--button-disc);
+  }
+}
+
+/* Frosted glass: secondary buttons and the bottom bar */
+@utility btn-glass {
+  border: 1px solid rgb(255 255 255 / 0.9);
+  outline: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  outline-offset: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(251 247 240 / 0.65));
+  backdrop-filter: blur(20px) saturate(1.4);
+  color: var(--color-foreground);
+
+  &:hover {
+    background: rgb(255 255 255 / 0.95);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility glass-bar {
+  border: 1px solid rgb(222 179 110 / 0.55);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.88), rgb(251 247 240 / 0.8));
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 8px 18px rgb(122 90 23 / 0.16);
+}
+
+@utility gold-accent {
+  background-image: var(--gold-headline);
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+}
+
+/* Rounded picture card with a soft warm lift */
+@utility card-lux {
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background: var(--color-premium);
+  box-shadow:
+    0 1px 2px rgb(40 35 28 / 0.06),
+    0 14px 30px -18px rgb(122 90 23 / 0.35);
 }
 
 /* Small uppercase editorial label */

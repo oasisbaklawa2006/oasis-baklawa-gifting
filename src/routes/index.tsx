@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { CategoryRail } from "@/components/home/category-rail";
 import { Hero } from "@/components/home/hero";
 import { SectionHeading } from "@/components/oasis/section-heading";
 import { ProductCard } from "@/components/oasis/product-card";
@@ -11,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { articlesByDate } from "@/data/journal";
 import { brand, brandMedia, brandStory } from "@/data/brand";
 import { bestSellers, collections, getProductsByCollection } from "@/data/catalog";
-import { homeEntrances } from "@/data/departments";
 import { toLink } from "@/lib/routes";
 
 export const Route = createFileRoute("/")({
@@ -52,6 +52,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <CategoryRail />
 
       {/* Two featured editorial collections */}
       <section className="container-oasis section-y">
@@ -115,32 +116,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Shop by category — six entrances only */}
-      <section className="container-oasis section-y">
-        <SectionHeading eyebrow="Shop by category" title="Six ways into the range" />
-        <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-3">
-          {homeEntrances.map((entrance) => (
-            <li key={entrance.label}>
-              <Link {...toLink(entrance.to)} className="group block">
-                <div className="overflow-hidden rounded-sm bg-premium">
-                  <div className="aspect-[4/3]">
-                    <img
-                      src={entrance.image.src}
-                      alt={entrance.image.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </div>
-                <h3 className="mt-4 font-display text-lg">{entrance.label}</h3>
-                <p className="mt-1 text-[0.8125rem] text-muted-foreground">{entrance.note}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* New arrivals */}
       {newArrivals.length > 0 ? (
         <section className="border-t border-border bg-utility">
@@ -172,7 +147,7 @@ function HomePage() {
       {/* Editorial story */}
       <section className="border-t border-border">
         <div className="container-oasis section-y grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="overflow-hidden rounded-sm bg-premium">
+          <div className="card-lux">
             <div className="aspect-[4/3]">
               <img
                 src={brandMedia.craft.src}
@@ -186,7 +161,7 @@ function HomePage() {
           <div className="max-w-xl">
             <p className="eyebrow">The art of baklawa</p>
             <h2 className="mt-4 text-3xl leading-tight md:text-[2.5rem]">
-              Layered by hand, finished with restraint
+              How a tray comes together
             </h2>
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
               Sheets of filo laid thin, brushed with clarified butter and layered before the nuts go
@@ -218,7 +193,7 @@ function HomePage() {
               </Button>
             </div>
           </div>
-          <div className="overflow-hidden rounded-sm bg-background lg:order-first">
+          <div className="card-lux lg:order-first">
             <div className="aspect-[4/3]">
               <img
                 src={brandMedia.factory.src}
@@ -233,6 +208,17 @@ function HomePage() {
       </section>
 
       <TrustStrip />
+
+      {/* Enquiry: the one thing a visitor can do while online ordering is off */}
+      <section className="container-oasis section-y text-center">
+        <h2 className="text-3xl leading-tight md:text-[2.5rem]">Ask about a box</h2>
+        <p className="mx-auto mt-4 max-w-xl text-[0.9375rem] text-muted-foreground">
+          Tell us what you would like and we will reply with price and availability.
+        </p>
+        <Button asChild className="mt-6">
+          <Link to="/contact">Send an enquiry</Link>
+        </Button>
+      </section>
 
       {/* Brand stories */}
       <section className="container-oasis section-y">

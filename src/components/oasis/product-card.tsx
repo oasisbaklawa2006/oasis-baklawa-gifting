@@ -31,7 +31,7 @@ export function ProductCard({ product, priority = false, browseOnly = false, cla
 
   return (
     <article className={cn("group relative flex h-full flex-col", className)}>
-      <div className="relative overflow-hidden rounded-sm bg-premium">
+      <div className="card-lux relative">
         <Link
           to="/product/$slug"
           params={{ slug: product.slug }}
@@ -80,7 +80,7 @@ export function ProductCard({ product, priority = false, browseOnly = false, cla
                 setCartOpen(true);
                 toast.success(`${product.name} added`, { description: variant.label });
               }}
-              className="h-11 w-full rounded-sm border border-border bg-background/95 text-[0.8125rem] font-medium tracking-wide text-foreground backdrop-blur-[2px] transition-colors hover:bg-espresso hover:text-background"
+              className="h-11 w-full rounded-full border border-border bg-background/95 text-[0.8125rem] font-medium tracking-wide text-foreground backdrop-blur-[2px] transition-colors hover:bg-espresso hover:text-background"
             >
               Quick add
             </button>
@@ -100,6 +100,9 @@ export function ProductCard({ product, priority = false, browseOnly = false, cla
           </Link>
         </h3>
         <p className="text-[0.8125rem] text-muted-foreground">{variant?.label}</p>
+        {product.representativePhoto ? (
+          <p className="text-xs text-muted-foreground">Representative photo</p>
+        ) : null}
         {showLivePrice && variant ? (
           <PriceDisplay
             price={variant.price}

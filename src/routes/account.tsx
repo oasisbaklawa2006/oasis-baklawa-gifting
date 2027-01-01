@@ -107,7 +107,11 @@ function AccountPage() {
           as="h1"
           eyebrow="Account"
           title="Your details"
-          intro="Signing in isn’t available yet, so you can order as a guest and everything below is kept on this device for your convenience. Your orders themselves are always looked up securely with your reference and contact details."
+          intro={
+            onlineOrderingOpen
+              ? "Signing in isn’t available yet, so you can order as a guest and everything below is kept on this device for your convenience. Your orders themselves are always looked up securely with your reference and contact details."
+              : "Signing in and online ordering are not open yet. What you save below stays on this device."
+          }
           action={
             <Button asChild variant="outline">
               <Link to="/track-order">Track an order</Link>
@@ -118,7 +122,9 @@ function AccountPage() {
 
       <section className="container-oasis mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { icon: UserRound, label: "Guest checkout", value: "Always available" },
+          ...(onlineOrderingOpen
+            ? [{ icon: UserRound, label: "Guest checkout", value: "Always available" }]
+            : [{ icon: UserRound, label: "Online ordering", value: "Not open yet" }]),
           { icon: MapPin, label: "Saved addresses", value: `${addresses.length}` },
           { icon: Package, label: "Recent orders", value: `${orders.length}` },
           { icon: Heart, label: "Saved gifts", value: `${saved.length}` },
@@ -144,8 +150,8 @@ function AccountPage() {
           )}
         </div>
         <p className="mt-2 max-w-2xl text-[0.875rem] text-muted-foreground">
-          Addresses are stored in this browser so checkout is quicker next time. They are not shared
-          with anyone until you place an order.
+          Addresses are stored in this browser only. They are not shared with anyone until you place
+          an order.
         </p>
 
         {draft ? (
@@ -285,7 +291,7 @@ function AccountPage() {
           <div className="mt-6">
             <EmptyState
               title="No addresses saved yet"
-              description="Add one now, or simply fill in your address at checkout."
+              description="Add one now and it stays on this device."
               action={<Button onClick={() => setDraft(emptyDraft())}>Add an address</Button>}
             />
           </div>
@@ -304,10 +310,16 @@ function AccountPage() {
           <div className="mt-6">
             <EmptyState
               title="No orders yet"
-              description="Once you place an order, its reference appears here for quick tracking."
+              description={
+                onlineOrderingOpen
+                  ? "Once you place an order, its reference appears here for quick tracking."
+                  : "Online ordering is not open yet. Send an enquiry and we will reply with price and availability."
+              }
               action={
                 <Button asChild>
-                  <Link to="/shop">Browse the range</Link>
+                  <Link to={onlineOrderingOpen ? "/shop" : "/contact"}>
+                    {onlineOrderingOpen ? "Browse the range" : "Send an enquiry"}
+                  </Link>
                 </Button>
               }
             />

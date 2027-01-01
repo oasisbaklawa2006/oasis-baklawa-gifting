@@ -17,7 +17,7 @@ import { track } from "@/lib/analytics";
 import { lookupOrder } from "@/lib/commerce.functions";
 
 const DESCRIPTION =
-  "Track an Oasis Baklawa order: enter your order reference and the email or phone number used at checkout to see its current status.";
+  "Track an Oasis Baklawa order: enter your order reference and the email or phone number used on the order to see its current status.";
 
 export const Route = createFileRoute("/track-order")({
   head: () => ({
@@ -87,7 +87,7 @@ function TrackOrderPage() {
           as="h1"
           eyebrow="Order tracking"
           title="Where your order is"
-          intro="Enter your order reference along with the email address or phone number used at checkout. We only show details to the person who placed the order — prices are never shown, so a tracking link is safe to pass to a recipient."
+          intro="Enter your order reference along with the email address or phone number used on the order. We only show details to the person who placed the order — prices are never shown, so a tracking link is safe to pass to a recipient."
           action={
             <Button asChild variant="outline">
               <Link to="/shipping">Shipping & delivery</Link>
@@ -122,7 +122,7 @@ function TrackOrderPage() {
                 htmlFor="tracking-contact"
                 className="text-[0.75rem] uppercase tracking-[0.14em] text-driftwood"
               >
-                Email or phone used at checkout
+                Email or phone used on the order
               </Label>
               <Input
                 id="tracking-contact"
@@ -168,10 +168,10 @@ function TrackOrderPage() {
           <div className="flex gap-3 border border-border p-6">
             <Truck className="mt-1 size-4 shrink-0 text-gold" aria-hidden="true" />
             <div>
-              <h2 className="font-display text-lg">Planning your next order?</h2>
+              <h2 className="font-display text-lg">Planning a delivery?</h2>
               <p className="mt-1 text-[0.875rem] leading-relaxed text-muted-foreground">
-                Check the delivery window for your PIN code before you order, including cut-off
-                times and available service levels.
+                Check the delivery window for your PIN code including cut-off times and available
+                service levels.
               </p>
               <Button asChild variant="outline" className="mt-4">
                 <Link to="/shipping">Delivery estimator</Link>

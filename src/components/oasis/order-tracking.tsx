@@ -85,7 +85,7 @@ export function OrderTimeline({ stage }: { stage: OrderStage }) {
               className={cn(
                 "flex size-7 items-center justify-center rounded-full border",
                 step.complete
-                  ? "border-olive bg-olive text-primary-foreground"
+                  ? "border-success bg-success text-primary-foreground"
                   : "border-border bg-background text-driftwood",
               )}
               aria-hidden="true"
@@ -94,7 +94,7 @@ export function OrderTimeline({ stage }: { stage: OrderStage }) {
             </span>
             {index < all.length - 1 ? (
               <span
-                className={cn("w-px flex-1", step.complete ? "bg-olive/50" : "bg-border")}
+                className={cn("w-px flex-1", step.complete ? "bg-success/50" : "bg-border")}
                 aria-hidden="true"
               />
             ) : null}
@@ -103,7 +103,7 @@ export function OrderTimeline({ stage }: { stage: OrderStage }) {
             <p className="font-display text-lg">
               {step.meta.label}
               {step.current ? (
-                <span className="ml-3 align-middle text-[0.75rem] uppercase tracking-[0.16em] text-olive">
+                <span className="ml-3 align-middle text-[0.75rem] uppercase tracking-[0.16em] text-success">
                   Now
                 </span>
               ) : null}

@@ -120,8 +120,8 @@ function CartPage() {
               Prices, stock and shipping are confirmed before you pay.
             </p>
             <Separator className="my-5 bg-border" />
-            <p className="text-sm text-muted-foreground">Your total is shown at checkout.</p>
-            <Button size="lg" className="mt-6 w-full" asChild>
+            <p className="text-sm text-muted-foreground">Your total is confirmed before you pay.</p>
+            <Button size="lg" className="mt-6 w-full" asChild data-icon="bag">
               <Link to="/checkout">Proceed to checkout</Link>
             </Button>
             <Button variant="outline" className="mt-4 w-full" asChild>

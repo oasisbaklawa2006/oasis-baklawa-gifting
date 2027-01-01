@@ -37,6 +37,8 @@ export type Product = {
   storage: string;
   shelfLife: string;
   leadTime: string;
+  /** True when the picture is family photography, not this product. */
+  representativePhoto?: boolean;
   occasions: string[];
   dietary: string[];
   badges: ProductBadge[];

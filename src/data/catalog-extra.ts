@@ -89,7 +89,7 @@ const seed = (input: SeedInput): ProductSeed => ({
   allergens: input.allergens ?? ["Declaration pending — may contain nuts, milk and wheat"],
   storage: "Store in a cool, dry place away from direct sunlight.",
   shelfLife: "Refer to the date printed on the pack.",
-  leadTime: "Dispatch timeline confirmed at checkout.",
+  leadTime: "Dispatch timeline confirmed with your order.",
   occasions: input.occasions ?? [],
   dietary: [],
   verifiedClaims: [],

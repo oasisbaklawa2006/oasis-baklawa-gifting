@@ -102,8 +102,9 @@ export function ConsentBanner({
       <div aria-hidden="true" className="h-20 sm:h-16" />
       <div
         role="region"
+        data-consent-banner
         aria-label="Privacy choices"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-premium/95 backdrop-blur"
+        className="fixed inset-x-0 bottom-[var(--bottom-nav-h)] z-50 border-t border-border bg-premium/95 backdrop-blur"
       >
         <div className="container-oasis flex items-center justify-between gap-3 py-2">
           <p className="text-[0.8125rem] leading-snug text-muted-foreground">
@@ -116,7 +117,9 @@ export function ConsentBanner({
             <Button variant="outline" onClick={onDecline}>
               Decline
             </Button>
-            <Button onClick={onAccept}>Accept</Button>
+            <Button data-plain onClick={onAccept}>
+              Accept
+            </Button>
           </div>
         </div>
       </div>
@@ -152,7 +155,7 @@ export function PrivacyPreferencesLink({ className }: { className?: string }) {
     <button
       type="button"
       onClick={openPreferences}
-      className={className ?? "link-underline text-driftwood hover:text-foreground"}
+      className={className ?? "link-underline min-h-8 text-driftwood hover:text-foreground"}
     >
       Privacy preferences
     </button>

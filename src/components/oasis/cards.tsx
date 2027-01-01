@@ -11,7 +11,7 @@ export function CategoryTile({ category, className }: { category: Category; clas
       search={{ category: category.slug }}
       className={cn("group block focus-visible:outline-offset-4", className)}
     >
-      <div className="overflow-hidden rounded-sm bg-premium">
+      <div className="card-lux">
         <div className="aspect-[3/4]">
           <img
             src={category.image.src}
@@ -52,7 +52,7 @@ export function CollectionCard({
       search={{ collection: collection.slug }}
       className={cn("group block focus-visible:outline-offset-4", className)}
     >
-      <div className="overflow-hidden rounded-sm bg-premium">
+      <div className="card-lux">
         <div className={ratio}>
           <img
             src={collection.image.src}

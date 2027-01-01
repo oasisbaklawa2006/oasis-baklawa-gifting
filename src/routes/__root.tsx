@@ -12,6 +12,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { BottomNav } from "@/components/layout/bottom-nav";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ShopProvider } from "@/lib/store";
 import { CartDrawer } from "@/components/layout/cart-drawer";
@@ -82,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Oasis Baklawa — Baklawa & Arabic Sweets" },
       {
         name: "description",
@@ -91,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#FDFBF7" },
+      { name: "theme-color", content: "#FBF9F6" },
       ...(analyticsConfig.searchConsoleVerification
         ? [{ name: "google-site-verification", content: analyticsConfig.searchConsoleVerification }]
         : []),
@@ -183,7 +184,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <MarketingProvider>
         <ShopProvider>
-          <div className="flex min-h-dvh flex-col bg-background">
+          <div className="flex min-h-dvh flex-col bg-background pb-[var(--bottom-nav-h)]">
             <a
               href="#content"
               onClick={() => {
@@ -210,10 +211,11 @@ function RootComponent() {
               <Outlet />
             </main>
             <SiteFooter />
+            <BottomNav />
           </div>
           <CartDrawer />
           <ConsentManager />
-          <Toaster position="bottom-right" />
+          <Toaster position="bottom-right" mobileOffset={{ bottom: 88 }} />
         </ShopProvider>
       </MarketingProvider>
     </QueryClientProvider>

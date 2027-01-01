@@ -293,7 +293,7 @@ function StatusPage() {
                           · Fallback: {item.fallback}
                         </span>
                         {item.health.lastError ? (
-                          <span className="block text-[0.8125rem] text-gold">
+                          <span className="block text-[0.8125rem] text-gold-text">
                             Last error: {item.health.lastError}
                           </span>
                         ) : null}

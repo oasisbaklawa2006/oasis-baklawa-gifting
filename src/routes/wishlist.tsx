@@ -33,7 +33,7 @@ function WishlistPage() {
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Saved" }]} />
       <h1 className="mt-6 text-3xl md:text-[2.5rem]">Saved items</h1>
       <p className="mt-3 max-w-xl text-[0.9375rem] text-muted-foreground">
-        Saved items are kept on this device only. Accounts are not connected in this build.
+        Saved items are kept on this device only. Signing in is not available yet.
       </p>
 
       {ready && saved.length === 0 ? (

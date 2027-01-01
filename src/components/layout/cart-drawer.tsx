@@ -102,7 +102,9 @@ export function CartDrawer() {
                   Prices and delivery are confirmed before you pay.
                 </p>
 
-                <p className="text-sm text-muted-foreground">Your total is shown at checkout.</p>
+                <p className="text-sm text-muted-foreground">
+                  Your total is confirmed before you pay.
+                </p>
                 <div className="grid gap-2">
                   <Button asChild size="lg" onClick={() => setCartOpen(false)}>
                     <Link to="/cart">View bag</Link>

@@ -20,6 +20,7 @@ export function SectionHeading({
   as: Tag = "h2",
   className,
 }: Props) {
+  const cut = title.lastIndexOf(" ") + 1;
   return (
     <div
       className={cn(
@@ -35,7 +36,10 @@ export function SectionHeading({
             {eyebrow}
           </p>
         ) : null}
-        <Tag className="mt-3 text-3xl leading-[1.15] md:text-[2.5rem]">{title}</Tag>
+        <Tag className="mt-3 text-3xl leading-[1.15] md:text-[2.5rem]">
+          {title.slice(0, cut)}
+          <span className="gold-accent">{title.slice(cut)}</span>
+        </Tag>
         {intro ? (
           <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">{intro}</p>
         ) : null}
