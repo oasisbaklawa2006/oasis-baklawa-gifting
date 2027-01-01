@@ -71,3 +71,23 @@ describe("phone recording findings", () => {
     expect(read("src/routes/index.tsx")).not.toContain("Layered by hand, finished with restraint");
   });
 });
+
+describe("reference blend: retail structure with the gold theme", () => {
+  it("keeps every gold headline stop readable on the canvas", () => {
+    const css = read("src/styles.css");
+    const stops =
+      /--gold-headline:\s*linear-gradient\(([^;]+)\);/i.exec(css)?.[1]?.match(/#[0-9a-f]{6}/gi) ??
+      [];
+    expect(stops.length).toBeGreaterThan(1);
+    for (const stop of stops) expect(contrast("#fbf9f6", stop)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("accents the hero and section headlines", () => {
+    expect(read("src/components/home/hero.tsx")).toContain("gold-accent");
+    expect(read("src/components/oasis/section-heading.tsx")).toContain("gold-accent");
+  });
+
+  it("puts the category rail straight under the hero", () => {
+    expect(read("src/routes/index.tsx")).toMatch(/<Hero \/>\s*<CategoryRail \/>/);
+  });
+});

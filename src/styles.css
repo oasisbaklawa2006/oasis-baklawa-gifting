@@ -92,6 +92,9 @@
   --button-gold: linear-gradient(90deg, #e9cf9c 0%, #be995b 20%, #f8e1b2 50%, #bc9658 80%, #dbba81 100%);
   --button-gold-short: linear-gradient(90deg, #cfae72 0%, #f8e1b2 27%, #bc9658 66%, #e6c68f 100%);
 
+  /* Gold headline accent: deep enough to read as text on the canvas */
+  --gold-headline: linear-gradient(100deg, #5a3e2b 0%, #7a5a17 45%, #84641c 100%);
+
   /* Height taken by the mobile bottom navigation */
   --bottom-nav-h: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 
@@ -285,6 +288,24 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9),
     0 8px 18px rgb(122 90 23 / 0.16);
+}
+
+@utility gold-accent {
+  background-image: var(--gold-headline);
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+}
+
+/* Rounded picture card with a soft warm lift */
+@utility card-lux {
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background: var(--color-premium);
+  box-shadow:
+    0 1px 2px rgb(40 35 28 / 0.06),
+    0 14px 30px -18px rgb(122 90 23 / 0.35);
 }
 
 /* Small uppercase editorial label */

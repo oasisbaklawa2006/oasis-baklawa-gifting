@@ -31,7 +31,7 @@ export function ProductCard({ product, priority = false, browseOnly = false, cla
 
   return (
     <article className={cn("group relative flex h-full flex-col", className)}>
-      <div className="relative overflow-hidden rounded-sm bg-premium">
+      <div className="card-lux relative">
         <Link
           to="/product/$slug"
           params={{ slug: product.slug }}
