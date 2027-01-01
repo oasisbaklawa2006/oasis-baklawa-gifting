@@ -13,7 +13,7 @@ export function BrandBadge({ badge, className }: { badge: ProductBadge; classNam
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-xs border border-gold/70 bg-background/90 px-2 py-1 text-[0.625rem] uppercase tracking-[0.16em] text-earth backdrop-blur-[2px]",
+        "inline-flex items-center rounded-xs border border-gold/70 bg-background/90 px-2 py-1 text-[0.75rem] uppercase tracking-[0.16em] text-earth backdrop-blur-[2px]",
         className,
       )}
     >

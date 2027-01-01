@@ -23,7 +23,7 @@ function ChannelItem({
       <div className={cn(shared, "text-muted-foreground", className)}>
         <span>
           {link.label}
-          <span className="ml-2 text-[0.6875rem] uppercase tracking-[0.14em] text-driftwood">
+          <span className="ml-2 text-[0.75rem] uppercase tracking-[0.14em] text-driftwood">
             link to be added
           </span>
         </span>
