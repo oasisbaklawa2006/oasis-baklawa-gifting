@@ -82,3 +82,27 @@ describe("P2-01: shorter home page", () => {
     expect(home).toContain('to="/contact"');
   });
 });
+
+describe("shared Appverse colour values", () => {
+  const styles = read("src/styles.css");
+
+  it.each([
+    ["--canvas", "#fbf9f6"],
+    ["--espresso", "#28231c"],
+    ["--driftwood", "#685f54"],
+    ["--muted-foreground", "#685f54"],
+    ["--hairline", "#ded2c1"],
+    ["--earth", "#5a3e2b"],
+    ["--gold", "#b38c4e"],
+    ["--gold-text", "#7a5a17"],
+    ["--destructive", "#a33a32"],
+    ["--success", "#39744f"],
+    ["--primary", "var(--earth)"],
+  ])("%s is %s", (token, value) => {
+    expect(styles).toContain(`\n  ${token}: ${value};`);
+  });
+
+  it("does not turn the main action sage on hover", () => {
+    expect(read("src/components/ui/button.tsx")).not.toContain("hover:bg-olive");
+  });
+});

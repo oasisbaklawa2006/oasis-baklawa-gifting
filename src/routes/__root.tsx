@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#FDFBF7" },
+      { name: "theme-color", content: "#FBF9F6" },
       ...(analyticsConfig.searchConsoleVerification
         ? [{ name: "google-site-verification", content: analyticsConfig.searchConsoleVerification }]
         : []),
