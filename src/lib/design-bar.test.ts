@@ -91,3 +91,17 @@ describe("reference blend: retail structure with the gold theme", () => {
     expect(read("src/routes/index.tsx")).toMatch(/<Hero \/>\s*<CategoryRail \/>/);
   });
 });
+
+describe("product photographs", () => {
+  it("are shown square, so square product shots are not cut at the sides", () => {
+    for (const file of [
+      "src/components/oasis/product-card.tsx",
+      "src/components/oasis/states.tsx",
+      "src/routes/product.$slug.tsx",
+    ]) {
+      const source = read(file);
+      expect(source).toContain("aspect-square");
+      expect(source).not.toContain("aspect-[4/5]");
+    }
+  });
+});

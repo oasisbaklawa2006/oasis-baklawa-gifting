@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export function ProductCardSkeleton() {
   return (
     <div className="flex flex-col gap-4">
-      <Skeleton className="aspect-[4/5] w-full rounded-sm" />
+      <Skeleton className="aspect-square w-full rounded-sm" />
       <Skeleton className="h-3 w-20" />
       <Skeleton className="h-4 w-3/4" />
       <Skeleton className="h-4 w-1/3" />
