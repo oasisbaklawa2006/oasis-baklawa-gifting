@@ -103,7 +103,7 @@ export function OrderTimeline({ stage }: { stage: OrderStage }) {
             <p className="font-display text-lg">
               {step.meta.label}
               {step.current ? (
-                <span className="ml-3 align-middle text-[0.6875rem] uppercase tracking-[0.16em] text-olive">
+                <span className="ml-3 align-middle text-[0.75rem] uppercase tracking-[0.16em] text-olive">
                   Now
                 </span>
               ) : null}

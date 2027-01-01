@@ -62,7 +62,7 @@ function PaymentOptionsPage() {
                 {method.brands.map((brand) => (
                   <span
                     key={brand}
-                    className="border border-border px-2 py-1 text-[0.6875rem] uppercase tracking-[0.1em] text-driftwood"
+                    className="border border-border px-2 py-1 text-[0.75rem] uppercase tracking-[0.1em] text-driftwood"
                   >
                     {brand}
                   </span>
@@ -90,7 +90,7 @@ function PaymentOptionsPage() {
                 {method.brands.map((brand) => (
                   <span
                     key={brand}
-                    className="border border-border px-2 py-1 text-[0.6875rem] uppercase tracking-[0.1em] text-driftwood"
+                    className="border border-border px-2 py-1 text-[0.75rem] uppercase tracking-[0.1em] text-driftwood"
                   >
                     {brand}
                   </span>
@@ -133,7 +133,7 @@ function PaymentOptionsPage() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-[0.6875rem] uppercase tracking-[0.12em] text-driftwood">
+              <p className="mt-4 text-[0.75rem] uppercase tracking-[0.12em] text-driftwood">
                 Not connected yet
               </p>
             </li>

@@ -232,7 +232,7 @@ function BuildAGiftPage() {
                   <div
                     key={i}
                     className={cn(
-                      "flex aspect-square items-center justify-center rounded-sm border p-1 text-center text-[0.5625rem] leading-tight",
+                      "flex aspect-square items-center justify-center rounded-sm border p-1 text-center text-[0.75rem] leading-tight",
                       filledLabels[i]
                         ? "border-gold/60 bg-background text-foreground"
                         : "border-dashed border-border text-muted-foreground",

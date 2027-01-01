@@ -31,7 +31,7 @@ export function StoreCard({ store }: { store: Store }) {
     <article className="flex h-full flex-col border border-border bg-background p-6">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <h3 className="min-w-0 font-display text-xl leading-snug">{store.name}</h3>
-        <span className="shrink-0 rounded-xs border border-gold/70 px-2 py-1 text-[0.625rem] uppercase tracking-[0.14em] text-earth">
+        <span className="shrink-0 rounded-xs border border-gold/70 px-2 py-1 text-[0.75rem] uppercase tracking-[0.14em] text-earth">
           {store.status === "open" ? "Open" : "Opening soon"}
         </span>
       </div>
@@ -90,7 +90,7 @@ export function StoreCard({ store }: { store: Store }) {
         {store.services.map((service) => (
           <li
             key={service}
-            className="rounded-full border border-border px-3 py-1 text-[0.6875rem] uppercase tracking-[0.12em] text-driftwood"
+            className="rounded-full border border-border px-3 py-1 text-[0.75rem] uppercase tracking-[0.12em] text-driftwood"
           >
             {service}
           </li>

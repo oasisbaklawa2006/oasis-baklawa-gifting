@@ -82,6 +82,43 @@ function PreferencesPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** One compact row, with a spacer so it never hides the end of the page. */
+export function ConsentBanner({
+  onAccept,
+  onDecline,
+  onPreferences,
+}: {
+  onAccept: () => void;
+  onDecline: () => void;
+  onPreferences: () => void;
+}) {
+  return (
+    <>
+      <div aria-hidden="true" className="h-20 sm:h-16" />
+      <div
+        role="region"
+        aria-label="Privacy choices"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-premium/95 backdrop-blur"
+      >
+        <div className="container-oasis flex items-center justify-between gap-3 py-2">
+          <p className="text-[0.8125rem] leading-snug text-muted-foreground">
+            Cookies for analytics and offers?{" "}
+            <button type="button" onClick={onPreferences} className="min-h-6 underline">
+              Preferences
+            </button>
+          </p>
+          <div className="flex shrink-0 gap-2">
+            <Button variant="outline" onClick={onDecline}>
+              Decline
+            </Button>
+            <Button onClick={onAccept}>Accept</Button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function ConsentManager() {
   const { decided, acceptAll, rejectAll, preferencesOpen, openPreferences, closePreferences } =
     useConsent();
@@ -95,27 +132,7 @@ export function ConsentManager() {
   return (
     <>
       {showBanner ? (
-        <div
-          role="region"
-          aria-label="Privacy choices"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-premium/95 backdrop-blur"
-        >
-          <div className="container-oasis flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-2xl text-[0.8125rem] leading-relaxed text-muted-foreground">
-              We use strictly necessary cookies to run the site. With your permission we also
-              measure how the site is used and show relevant Oasis offers.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button variant="ghost" onClick={openPreferences}>
-                Preferences
-              </Button>
-              <Button variant="outline" onClick={rejectAll}>
-                Decline
-              </Button>
-              <Button onClick={acceptAll}>Accept</Button>
-            </div>
-          </div>
-        </div>
+        <ConsentBanner onAccept={acceptAll} onDecline={rejectAll} onPreferences={openPreferences} />
       ) : null}
 
       {preferencesOpen ? <PreferencesPanel onClose={closePreferences} /> : null}

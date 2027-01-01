@@ -74,7 +74,7 @@ function UtilityIcons({ className }: { className?: string }) {
         >
           <ShoppingBag className="size-[1.125rem]" />
           {cartCount > 0 ? (
-            <span className="absolute right-0.5 top-1 min-w-4 rounded-full bg-espresso px-1 text-[0.625rem] font-medium leading-4 text-background tabular-nums">
+            <span className="absolute right-0.5 top-1 min-w-4 rounded-full bg-espresso px-1 text-[0.75rem] font-medium leading-4 text-background tabular-nums">
               {cartCount}
             </span>
           ) : null}
@@ -95,7 +95,7 @@ function MegaMenu({
     <div className="group relative">
       <Link
         to={toRoute(item.to)}
-        className="inline-flex h-14 items-center gap-1 whitespace-nowrap px-1 text-[0.6875rem] uppercase tracking-[0.12em] text-foreground transition-colors hover:text-earth xl:text-[0.78125rem]"
+        className="inline-flex h-14 items-center gap-1 whitespace-nowrap px-1 text-[0.75rem] uppercase tracking-[0.12em] text-foreground transition-colors hover:text-earth xl:text-[0.78125rem]"
         aria-haspopup="true"
       >
         {item.label}
@@ -251,7 +251,7 @@ export function SiteHeader({ headerRef }: { headerRef?: Ref<HTMLElement> } = {})
               <Link
                 key={item.label}
                 to={toRoute(item.to)}
-                className="link-underline inline-flex h-14 items-center whitespace-nowrap px-1 text-[0.6875rem] uppercase tracking-[0.12em] text-foreground xl:text-[0.78125rem]"
+                className="link-underline inline-flex h-14 items-center whitespace-nowrap px-1 text-[0.75rem] uppercase tracking-[0.12em] text-foreground xl:text-[0.78125rem]"
                 activeProps={{ className: "text-earth" }}
               >
                 {item.label}
