@@ -67,19 +67,18 @@ export function GovernedShopBrowse({ products }: { products: CoreCatalogueProduc
           Baklawa, Arabic sweets and gifting
         </h1>
         <p className="mt-5 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
-          Product information supplied by the Oasis Core catalogue.
+          Product information from the Oasis catalogue.
         </p>
         <p
           role="status"
           className="mt-6 rounded-sm border border-border bg-premium px-5 py-4 text-sm leading-relaxed text-muted-foreground"
         >
           Browse-only catalogue. Prices, availability and delivery promises are not verified retail
-          offers. Online ordering remains unavailable until Core checkout and payments are
-          independently certified.
+          offers. Online ordering is not open yet.
         </p>
       </section>
 
-      <section className="container-oasis pb-20" aria-label="Oasis Core catalogue">
+      <section className="container-oasis pb-20" aria-label="Oasis catalogue">
         <div className="max-w-lg">
           <label htmlFor="core-catalogue-search" className="eyebrow">
             Search products

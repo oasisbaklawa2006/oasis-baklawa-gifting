@@ -29,14 +29,14 @@ vi.mock("@/lib/store", () => ({
 }));
 
 describe("checkout during the payment launch hold", () => {
-  it("shows the ordering hold and a bag link without mounting the checkout form", () => {
+  it("shows the ordering hold and an enquiry link without mounting the checkout form", () => {
     const Checkout = Route.options.component;
     if (typeof Checkout !== "function") throw new Error("Checkout route has no component.");
 
     const html = renderToStaticMarkup(createElement(Checkout));
 
-    expect(html).toContain("Online ordering is currently unavailable");
-    expect(html).toContain('href="/cart">Back to bag');
+    expect(html).toContain("Online ordering is not open yet");
+    expect(html).toContain('href="/contact">Send an enquiry');
     expect(html).not.toContain('id="checkout-form"');
     expect(html).not.toContain("Place order");
     expect(useShop).not.toHaveBeenCalled();

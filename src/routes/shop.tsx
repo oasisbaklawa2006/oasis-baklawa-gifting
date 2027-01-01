@@ -31,7 +31,7 @@ export const Route = createFileRoute("/shop")({
       return await readGovernedPublicCatalogueSnapshot();
     } catch {
       // Never promote fixture data to Core authority on a transport/runtime failure.
-      return { status: "unavailable" as const, reason: "Core catalogue unavailable." };
+      return { status: "unavailable" as const, reason: "Catalogue unavailable." };
     }
   },
   validateSearch: (search: Record<string, unknown>): ShopSearch => ({
@@ -239,7 +239,7 @@ function ShopPage() {
             className="mt-6 max-w-2xl rounded-sm border border-border bg-premium px-5 py-4 text-sm leading-relaxed text-muted-foreground"
             role="status"
           >
-            Filter stub: no café SKUs are listed until Core / AI Studio publication.{" "}
+            The café counter menu is not listed online yet.{" "}
             <Link to="/cafe-local-pickup" className="link-underline">
               Read the channel note
             </Link>
@@ -323,8 +323,8 @@ function ShopPage() {
               <div className="mt-10">
                 {cafePickupStub ? (
                   <EmptyState
-                    title="Café products are pending publication"
-                    description="The café pickup range will appear after it is published."
+                    title="Café products are not listed yet"
+                    description="The café pickup range is coming soon."
                     action={
                       <Link to="/shop" search={{}} className="link-underline">
                         Browse the general range
@@ -341,6 +341,7 @@ function ShopPage() {
               </div>
             ) : (
               <>
+                <h2 className="sr-only">Products</h2>
                 <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 xl:grid-cols-3">
                   {results.slice(0, visible).map((product, i) => (
                     <ProductCard key={product.id} product={product} priority={i < 3} browseOnly />

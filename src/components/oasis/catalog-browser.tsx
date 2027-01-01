@@ -271,6 +271,7 @@ export function CatalogBrowser({
           </div>
         ) : (
           <>
+            <h2 className="sr-only">Products</h2>
             <div
               className={`mt-10 grid grid-cols-2 gap-x-5 gap-y-12 ${columns === 4 ? "lg:grid-cols-3 xl:grid-cols-4" : "xl:grid-cols-3"}`}
             >

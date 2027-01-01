@@ -26,6 +26,7 @@ import {
   type SavedAddress,
   type SavedOrderRef,
 } from "@/lib/account";
+import { onlineOrderingOpen, signupsOpen } from "@/lib/ordering";
 import { useShop } from "@/lib/store";
 import { products } from "@/data/catalog";
 import { cn } from "@/lib/utils";
@@ -363,7 +364,7 @@ function AccountPage() {
                 >
                   {product.name}
                 </Link>
-                {product.variants[0] ? (
+                {onlineOrderingOpen && product.variants[0] ? (
                   <Button
                     variant="outline"
                     onClick={() => {
@@ -381,35 +382,38 @@ function AccountPage() {
       </section>
 
       {/* Preferences ------------------------------------------------------ */}
-      <section className="container-oasis mt-16" aria-labelledby="prefs-heading">
-        <h2 id="prefs-heading" className="font-display text-2xl">
-          Contact preferences
-        </h2>
-        <div className="mt-6 max-w-xl space-y-4 border border-border p-6">
-          {(
-            [
-              ["orderUpdates", "Order and delivery updates"],
-              ["newsletter", "Seasonal letter: new arrivals and gifting notes"],
-              ["offers", "Occasional offers and festival previews"],
-            ] as const
-          ).map(([key, label]) => (
-            <label key={key} className="flex items-start gap-3 text-[0.9375rem]">
-              <Checkbox
-                checked={consents[key]}
-                onCheckedChange={(checked) => {
-                  const next = { ...consents, [key]: checked === true };
-                  setConsents(next);
-                  saveConsents(next);
-                }}
-              />
-              {label}
-            </label>
-          ))}
-          <p className="text-[0.8125rem] text-muted-foreground">
-            Preferences are remembered on this device and applied when you next give us your email.
-          </p>
-        </div>
-      </section>
+      {signupsOpen ? (
+        <section className="container-oasis mt-16" aria-labelledby="prefs-heading">
+          <h2 id="prefs-heading" className="font-display text-2xl">
+            Contact preferences
+          </h2>
+          <div className="mt-6 max-w-xl space-y-4 border border-border p-6">
+            {(
+              [
+                ["orderUpdates", "Order and delivery updates"],
+                ["newsletter", "Seasonal letter: new arrivals and gifting notes"],
+                ["offers", "Occasional offers and festival previews"],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key} className="flex items-start gap-3 text-[0.9375rem]">
+                <Checkbox
+                  checked={consents[key]}
+                  onCheckedChange={(checked) => {
+                    const next = { ...consents, [key]: checked === true };
+                    setConsents(next);
+                    saveConsents(next);
+                  }}
+                />
+                {label}
+              </label>
+            ))}
+            <p className="text-[0.8125rem] text-muted-foreground">
+              Preferences are remembered on this device and applied when you next give us your
+              email.
+            </p>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

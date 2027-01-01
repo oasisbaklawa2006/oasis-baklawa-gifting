@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MAX_BRIEF_LENGTH } from "@/lib/marketing/enquiry-message";
+import { productEnquiry, takeEnquiryDraft } from "@/lib/enquiry-draft";
 import { useLeadForm } from "@/lib/marketing/use-lead-form";
 
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
@@ -20,6 +21,10 @@ import { contactChannels, stores } from "@/data/site";
 import { contact } from "@/data/brand";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>): { product?: string; pack?: string } => ({
+    ...(typeof search["product"] === "string" ? { product: search["product"] } : {}),
+    ...(typeof search["pack"] === "string" ? { pack: search["pack"] } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Contact Oasis Baklawa" },
@@ -48,7 +53,10 @@ const topics = [
 ];
 
 function ContactPage() {
-  const [topic, setTopic] = useState(topics[0]!);
+  const { product, pack } = Route.useSearch();
+  const prefill = product ? productEnquiry(product, pack) : "";
+  const [topic, setTopic] = useState(prefill ? "Gifting" : topics[0]!);
+  const [message, setMessage] = useState(prefill);
   const lead = useLeadForm({
     kind: "contact",
     source: "contact-page",
@@ -57,6 +65,18 @@ function ContactPage() {
     successMessage: "Thank you — your message is with our team and we’ll reply by email.",
     failureMessage: "We couldn’t send your message just now. Please try again, or call us.",
   });
+
+  // A builder selection lives in the browser, so it can only be read after the page loads.
+  useEffect(() => {
+    const draft = takeEnquiryDraft();
+    if (!draft) return;
+    setMessage(draft);
+    setTopic("Gifting");
+  }, []);
+
+  useEffect(() => {
+    if (lead.status === "saved") setMessage("");
+  }, [lead.status]);
 
   return (
     <div className="pb-20">
@@ -136,6 +156,8 @@ function ContactPage() {
               <Textarea
                 id="c-message"
                 name="message"
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
                 maxLength={MAX_BRIEF_LENGTH}
                 rows={6}
                 required

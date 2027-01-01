@@ -15,6 +15,7 @@ import {
 import { cn } from "@/lib/utils";
 import { toLink, toRoute } from "@/lib/routes";
 import { useShop } from "@/lib/store";
+import { onlineOrderingOpen } from "@/lib/ordering";
 
 function Wordmark() {
   return (
@@ -64,19 +65,21 @@ function UtilityIcons({ className }: { className?: string }) {
           />
         ) : null}
       </Link>
-      <button
-        type="button"
-        onClick={() => setCartOpen(true)}
-        className="relative grid size-11 place-items-center rounded-sm text-foreground transition-colors hover:bg-premium"
-        aria-label={`Bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
-      >
-        <ShoppingBag className="size-[1.125rem]" />
-        {cartCount > 0 ? (
-          <span className="absolute right-0.5 top-1 min-w-4 rounded-full bg-espresso px-1 text-[0.625rem] font-medium leading-4 text-background tabular-nums">
-            {cartCount}
-          </span>
-        ) : null}
-      </button>
+      {onlineOrderingOpen ? (
+        <button
+          type="button"
+          onClick={() => setCartOpen(true)}
+          className="relative grid size-11 place-items-center rounded-sm text-foreground transition-colors hover:bg-premium"
+          aria-label={`Bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+        >
+          <ShoppingBag className="size-[1.125rem]" />
+          {cartCount > 0 ? (
+            <span className="absolute right-0.5 top-1 min-w-4 rounded-full bg-espresso px-1 text-[0.625rem] font-medium leading-4 text-background tabular-nums">
+              {cartCount}
+            </span>
+          ) : null}
+        </button>
+      ) : null}
     </div>
   );
 }

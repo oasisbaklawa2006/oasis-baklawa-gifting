@@ -90,8 +90,7 @@ function CollectionPage() {
                 className="mt-5 rounded-sm border border-border bg-canvas px-4 py-3 text-sm text-muted-foreground"
                 role="status"
               >
-                Design-family scaffold only. Product membership and photography will appear after
-                Core / AI Studio catalogue publication — no live offers are implied.
+                Products and photographs for this collection are coming soon.
               </p>
             ) : null}
           </div>
@@ -119,8 +118,7 @@ function CollectionPage() {
           }
         />
         <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-          Catalogue preview only. Product prices and availability are illustrative until verified by
-          Oasis Core retail checkout.
+          A sample of the range. Send us an enquiry for prices and availability.
         </p>
         {items.length === 0 ? (
           <div className="mt-10">

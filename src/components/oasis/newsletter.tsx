@@ -2,12 +2,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLeadForm } from "@/lib/marketing/use-lead-form";
+import { signupsOpen } from "@/lib/ordering";
 
 /**
  * Newsletter sign-up. The address is stored through the single lead service;
  * a confirmation is only shown once the server confirms it was saved.
  */
 export function NewsletterModule() {
+  return signupsOpen ? <NewsletterForm /> : null;
+}
+
+function NewsletterForm() {
   const lead = useLeadForm({
     kind: "newsletter",
     source: "footer-newsletter",

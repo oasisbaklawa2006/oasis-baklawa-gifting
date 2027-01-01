@@ -99,22 +99,10 @@ export function CartDrawer() {
                 ) : null}
 
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  Live prices and delivery offers are not published for this sample catalogue.
+                  Prices and delivery are confirmed before you pay.
                 </p>
 
-                <div className="rounded-sm border border-dashed border-border p-4 text-left">
-                  <p className="eyebrow">Add to your gift</p>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    Curated add-ons (cards, ribbons, small confections) will appear here.
-                  </p>
-                </div>
-
-                <p className="text-sm text-muted-foreground">
-                  Order totals require authoritative Core retail pricing.
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Online ordering is currently unavailable.
-                </p>
+                <p className="text-sm text-muted-foreground">Your total is shown at checkout.</p>
                 <div className="grid gap-2">
                   <Button asChild size="lg" onClick={() => setCartOpen(false)}>
                     <Link to="/cart">View bag</Link>

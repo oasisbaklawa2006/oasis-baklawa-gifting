@@ -26,7 +26,8 @@ import { INDIAN_STATES, isValidGstin, loadAddresses, rememberOrderRef } from "@/
 import { placeOrder, priceCart } from "@/lib/commerce.functions";
 import { cartSubtotal, resolveLines, useShop } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { paymentLaunchPolicy } from "@/payments/launch-policy";
+import { onlineOrderingOpen } from "@/lib/ordering";
+import { OrderingClosed } from "@/components/oasis/ordering-closed";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -57,25 +58,13 @@ const FORM_ID = "checkout-form";
 
 function CheckoutPage() {
   // Online checkout requires the certified Core order and payment handoff.
-  if (paymentLaunchPolicy.operational) return <CheckoutForm />;
+  if (onlineOrderingOpen) return <CheckoutForm />;
 
   return (
     <div className="container-oasis py-8 md:py-12">
-      <Breadcrumbs
-        items={[{ label: "Home", to: "/" }, { label: "Bag", to: "/cart" }, { label: "Checkout" }]}
-      />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Checkout" }]} />
       <h1 className="mt-6 text-3xl md:text-[2.5rem]">Checkout</h1>
-      <div className="mt-10">
-        <EmptyState
-          title="Online ordering is currently unavailable"
-          description="You can return to your bag and continue browsing."
-          action={
-            <Button asChild>
-              <Link to="/cart">Back to bag</Link>
-            </Button>
-          }
-        />
-      </div>
+      <OrderingClosed />
     </div>
   );
 }
@@ -803,7 +792,7 @@ function CheckoutForm() {
           <h2 className="font-display text-xl">Order summary</h2>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             Preview estimates only. Product prices, delivery and personalisation totals are not
-            authoritative until verified by Oasis Core retail checkout.
+            final until confirmed at checkout.
           </p>
           <Separator className="my-5 bg-border" />
           <dl className="space-y-3 text-[0.875rem]">

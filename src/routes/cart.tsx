@@ -6,12 +6,9 @@ import { EmptyState } from "@/components/oasis/states";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { resolveLines, useShop } from "@/lib/store";
-import {
-  canEnableRetailOrdering,
-  fixtureRetailEvidence,
-} from "@/lib/catalogue/retail-offer-policy";
+import { onlineOrderingOpen } from "@/lib/ordering";
+import { OrderingClosed } from "@/components/oasis/ordering-closed";
 import { noImage } from "@/data/brand";
-import { paymentLaunchPolicy } from "@/payments/launch-policy";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -33,21 +30,19 @@ export const Route = createFileRoute("/cart")({
 function CartPage() {
   const { lines, setQuantity, removeLine, clearCart } = useShop();
   const resolved = resolveLines(lines);
-  const orderingAvailable = canEnableRetailOrdering({
-    ...fixtureRetailEvidence,
-    checkoutCertified: paymentLaunchPolicy.operational,
-  });
 
   return (
     <div className="container-oasis py-8 md:py-12">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Bag" }]} />
       <h1 className="mt-6 text-3xl md:text-[2.5rem]">Your bag</h1>
 
-      {resolved.length === 0 ? (
+      {!onlineOrderingOpen ? (
+        <OrderingClosed />
+      ) : resolved.length === 0 ? (
         <div className="mt-10">
           <EmptyState
             title="Nothing in your bag yet"
-            description="Browse a sample of our range. Online ordering is not available yet."
+            description="Browse the range to start your selection."
             action={
               <Button asChild>
                 <Link to="/shop">Browse the range</Link>
@@ -122,22 +117,13 @@ function CartPage() {
           <aside className="h-fit border border-border bg-premium p-6 lg:sticky lg:top-28">
             <h2 className="font-display text-xl">Order summary</h2>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Your saved selection uses a sample catalogue. Prices, stock and shipping remain
-              unverified.
+              Prices, stock and shipping are confirmed before you pay.
             </p>
             <Separator className="my-5 bg-border" />
-            <p className="text-sm text-muted-foreground">
-              Order totals require an authoritative Oasis Core retail quote.
-            </p>
-            {orderingAvailable ? (
-              <Button size="lg" className="mt-6 w-full" asChild>
-                <Link to="/checkout">Proceed to checkout</Link>
-              </Button>
-            ) : (
-              <p className="mt-6 text-sm text-muted-foreground">
-                Online ordering is currently unavailable.
-              </p>
-            )}
+            <p className="text-sm text-muted-foreground">Your total is shown at checkout.</p>
+            <Button size="lg" className="mt-6 w-full" asChild>
+              <Link to="/checkout">Proceed to checkout</Link>
+            </Button>
             <Button variant="outline" className="mt-4 w-full" asChild>
               <Link to="/business">Corporate & bulk enquiry</Link>
             </Button>

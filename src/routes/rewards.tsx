@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { brandMedia, contact } from "@/data/brand";
 import { siteUrl } from "@/lib/site-url";
+import { signupsOpen } from "@/lib/ordering";
 
 export const Route = createFileRoute("/rewards")({
   head: () => ({
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/rewards")({
       {
         name: "description",
         content:
-          "Oasis Rewards is our membership for regular gifting and repeat orders. Register your interest to be told first when membership opens.",
+          "Oasis Rewards is our membership for regular gifting and repeat orders. Membership is not open yet.",
       },
       { property: "og:title", content: "Oasis Rewards" },
       {
@@ -78,12 +79,14 @@ function RewardsPage() {
               A membership for those who gift often
             </h1>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-              Oasis Rewards recognises regular gifting and repeat orders. Register your interest and
-              we will write to you directly as membership opens.
+              Oasis Rewards will recognise regular gifting and repeat orders. Membership is not open
+              yet.
             </p>
-            <Button asChild size="lg" className="mt-9">
-              <a href="#rewards-register">Register your interest</a>
-            </Button>
+            {signupsOpen ? (
+              <Button asChild size="lg" className="mt-9">
+                <a href="#rewards-register">Register your interest</a>
+              </Button>
+            ) : null}
           </div>
           <div className="overflow-hidden rounded-sm bg-background">
             <div className="aspect-[16/11]">
@@ -119,52 +122,54 @@ function RewardsPage() {
         </ul>
       </section>
 
-      <section id="rewards-register" className="border-t border-border bg-premium scroll-mt-24">
-        <div className="container-oasis section-y grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-          <div className="max-w-xl">
-            <SectionHeading eyebrow="Register" title="Be told first" as="h2" />
-            <p className="mt-6 text-[0.9375rem] leading-relaxed text-muted-foreground">
-              Leave your details and we will contact you as membership opens. If you already order
-              with us, mention it and our team will connect your history to your account.
-            </p>
-            <p className="mt-6 text-[0.875rem] text-muted-foreground">
-              Questions? Call {contact.phone} or write to {contact.email}.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="outline">
-                <Link to="/account">Your account</Link>
-              </Button>
-              <Button asChild variant="ghost" className="px-0">
-                <Link to="/luxury-gifts">Browse luxury gifts</Link>
-              </Button>
-            </div>
-          </div>
-
-          <form className="rounded-sm border border-border bg-card p-6" onSubmit={lead.onSubmit}>
-            <div className="grid gap-4">
-              <div className="grid gap-2">
-                <Label htmlFor="r-name">Name</Label>
-                <Input id="r-name" name="name" required autoComplete="name" />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="r-email">Email</Label>
-                <Input id="r-email" name="email" type="email" required autoComplete="email" />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="r-phone">Phone</Label>
-                <Input id="r-phone" name="phone" type="tel" autoComplete="tel" />
-              </div>
-              <Button type="submit" size="lg" className="mt-2" disabled={lead.pending}>
-                {lead.pending ? "Sending…" : "Register interest"}
-              </Button>
-              <p aria-live="polite" className="text-xs text-muted-foreground">
-                {lead.statusMessage ??
-                  "We use these details only to contact you about Oasis Rewards."}
+      {signupsOpen ? (
+        <section id="rewards-register" className="border-t border-border bg-premium scroll-mt-24">
+          <div className="container-oasis section-y grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+            <div className="max-w-xl">
+              <SectionHeading eyebrow="Register" title="Be told first" as="h2" />
+              <p className="mt-6 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                Leave your details and we will contact you as membership opens. If you already order
+                with us, mention it and our team will connect your history to your account.
               </p>
+              <p className="mt-6 text-[0.875rem] text-muted-foreground">
+                Questions? Call {contact.phone} or write to {contact.email}.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild variant="outline">
+                  <Link to="/account">Your account</Link>
+                </Button>
+                <Button asChild variant="ghost" className="px-0">
+                  <Link to="/luxury-gifts">Browse luxury gifts</Link>
+                </Button>
+              </div>
             </div>
-          </form>
-        </div>
-      </section>
+
+            <form className="rounded-sm border border-border bg-card p-6" onSubmit={lead.onSubmit}>
+              <div className="grid gap-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="r-name">Name</Label>
+                  <Input id="r-name" name="name" required autoComplete="name" />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="r-email">Email</Label>
+                  <Input id="r-email" name="email" type="email" required autoComplete="email" />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="r-phone">Phone</Label>
+                  <Input id="r-phone" name="phone" type="tel" autoComplete="tel" />
+                </div>
+                <Button type="submit" size="lg" className="mt-2" disabled={lead.pending}>
+                  {lead.pending ? "Sending…" : "Register interest"}
+                </Button>
+                <p aria-live="polite" className="text-xs text-muted-foreground">
+                  {lead.statusMessage ??
+                    "We use these details only to contact you about Oasis Rewards."}
+                </p>
+              </div>
+            </form>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

@@ -98,6 +98,7 @@ function StoresPage() {
           ))}
         </div>
 
+        <h2 className="sr-only">Store list</h2>
         <div className="mt-10">
           {results.length === 0 ? (
             <EmptyState

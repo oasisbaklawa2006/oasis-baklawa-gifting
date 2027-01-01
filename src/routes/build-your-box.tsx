@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
+import { SendSelection } from "@/components/oasis/send-selection";
+import { boxEnquiry } from "@/lib/enquiry-draft";
 import { SectionHeading } from "@/components/oasis/section-heading";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -320,20 +322,23 @@ function BuildYourBoxPage() {
             </div>
           </dl>
           <Separator className="my-5 bg-border" />
-          <p className="text-sm text-muted-foreground">
-            A verified hamper quote will be available after catalogue, packaging and fulfilment
-            approval.
-          </p>
-          <Button size="lg" className="mt-6 w-full" disabled>
-            Ordering unavailable
-          </Button>
-          <p className="mt-3 text-sm text-muted-foreground" role="status">
-            This is a design preview. Packaging, extras, composition and prices are not yet verified
-            by the authoritative retail quotation service. No order or payment is created.
-          </p>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Packaging, ribbon and extras require approval and a final quotation before ordering.
-          </p>
+          <SendSelection
+            ready={filled > 0}
+            draft={boxEnquiry({
+              box: box.name,
+              items: Object.entries(selection).map(([id, count]) => ({
+                name: products.find((item) => item.id === id)?.name ?? id,
+                count,
+              })),
+              finishes: [
+                `Ribbon: ${ribbonColours.find((colour) => colour.id === ribbon)!.name}`,
+                ...hamperExtras
+                  .filter((extra) => extras.includes(extra.id))
+                  .map((extra) => `Extra: ${extra.name}`),
+              ],
+              message,
+            })}
+          />
           <Button variant="outline" className="mt-4 w-full" asChild>
             <Link to="/gifting">Gifting services</Link>
           </Button>
