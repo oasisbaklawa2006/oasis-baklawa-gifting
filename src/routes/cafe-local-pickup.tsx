@@ -11,8 +11,7 @@ export const Route = createFileRoute("/cafe-local-pickup")({
       { title: `${cafeLocalPickupStub.label} — Oasis Baklawa` },
       {
         name: "description",
-        content:
-          "Café counter and local pickup range. The menu is not listed online yet.",
+        content: "Café counter and local pickup range. The menu is not listed online yet.",
       },
       { name: "robots", content: "noindex, follow" },
     ],
