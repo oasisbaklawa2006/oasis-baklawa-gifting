@@ -3,9 +3,13 @@ import { join } from "node:path";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { ConsentBanner } from "@/components/oasis/consent-banner";
+import { ConsentBanner, PreferencesPanel } from "@/components/oasis/consent-banner";
+
+vi.mock("@/lib/marketing/runtime", () => ({
+  useConsent: () => ({ consent: { analytics: false, marketing: false }, save: () => undefined }),
+}));
 
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((name) => {
@@ -54,5 +58,22 @@ describe("P2-02: compact cookie bar", () => {
 
   it("reserves matching space at the end of the page while it is open", () => {
     expect(html).toMatch(/<div aria-hidden="true" class="h-20[^"]*"><\/div>/);
+  });
+});
+
+describe("narrow phones: builder pages", () => {
+  it.each(["build-a-gift", "build-your-box"])("%s lets its single column shrink", (route) => {
+    const source = readFileSync(`src/routes/${route}.tsx`, "utf8");
+    expect(source).toMatch(/grid grid-cols-1 [^"]*lg:grid-cols-\[minmax\(0,1fr\)_22rem\]/);
+  });
+});
+
+describe("privacy preferences while online ordering is off", () => {
+  it("does not mention a basket or checkout", () => {
+    const html = renderToStaticMarkup(
+      createElement(PreferencesPanel, { onClose: () => undefined }),
+    );
+    expect(html).toContain("Security and your saved choices. Always on.");
+    expect(html).not.toMatch(/basket|checkout/i);
   });
 });

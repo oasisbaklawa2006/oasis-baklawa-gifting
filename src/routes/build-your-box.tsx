@@ -100,7 +100,7 @@ function BuildYourBoxPage() {
         </p>
       </header>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
         <div className="space-y-14">
           <section aria-label="Choose a box">
             <SectionHeading eyebrow="Step 1" title="Choose your box" />
