@@ -43,7 +43,8 @@ describe("P2-02: compact cookie bar", () => {
   );
 
   it("keeps the message short and offers Accept, Decline and Preferences", () => {
-    const message = /<p[^>]*>(.*?)<\/p>/.exec(html)?.[1]?.replace(/<[^>]+>/g, "") ?? "";
+    // The paragraph's own text, up to the Preferences button.
+    const message = /<p[^>]*>([^<]*)/.exec(html)?.[1]?.trim() ?? "";
     expect(message).toContain("analytics and offers");
     expect(message.length).toBeLessThanOrEqual(60);
     for (const label of ["Accept", "Decline", "Preferences"]) {
