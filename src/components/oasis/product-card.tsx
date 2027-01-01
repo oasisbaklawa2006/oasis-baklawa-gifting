@@ -35,7 +35,7 @@ export function ProductCard({ product, priority = false, browseOnly = false, cla
         <Link
           to="/product/$slug"
           params={{ slug: product.slug }}
-          className="block aspect-[4/5] focus-visible:outline-offset-4"
+          className="block aspect-square focus-visible:outline-offset-4"
           tabIndex={-1}
           aria-hidden="true"
         >

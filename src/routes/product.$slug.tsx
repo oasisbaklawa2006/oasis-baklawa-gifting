@@ -183,7 +183,7 @@ function ProductPage() {
             ))}
           </div>
           <div className="overflow-hidden rounded-sm bg-premium">
-            <div className="aspect-[4/5]">
+            <div className="aspect-square">
               <img
                 src={image?.src}
                 alt={image?.alt ?? product.name}
