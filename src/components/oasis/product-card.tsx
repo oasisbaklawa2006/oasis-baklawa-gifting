@@ -100,6 +100,9 @@ export function ProductCard({ product, priority = false, browseOnly = false, cla
           </Link>
         </h3>
         <p className="text-[0.8125rem] text-muted-foreground">{variant?.label}</p>
+        {product.representativePhoto ? (
+          <p className="text-xs text-muted-foreground">Representative photo</p>
+        ) : null}
         {showLivePrice && variant ? (
           <PriceDisplay
             price={variant.price}

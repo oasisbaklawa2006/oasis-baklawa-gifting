@@ -3,6 +3,7 @@ import { footerColumns } from "@/data/site";
 import { MarketplaceRow, SocialRow } from "@/components/oasis/channel-links";
 import { toLink } from "@/lib/routes";
 import { brand, contact, logos } from "@/data/brand";
+import { marketplaceLinks, socialLinks } from "@/data/marketing";
 import { PrivacyPreferencesLink } from "@/components/oasis/consent-banner";
 
 export function SiteFooter() {
@@ -39,10 +40,18 @@ export function SiteFooter() {
               {contact.email}
             </a>
           </address>
-          <h2 className="eyebrow mt-8">Follow</h2>
-          <SocialRow className="mt-3" />
-          <h2 className="eyebrow mt-6">Also available on</h2>
-          <MarketplaceRow className="mt-3" />
+          {socialLinks.some((link) => link.href) ? (
+            <>
+              <h2 className="eyebrow mt-8">Follow</h2>
+              <SocialRow className="mt-3" />
+            </>
+          ) : null}
+          {marketplaceLinks.some((link) => link.href) ? (
+            <>
+              <h2 className="eyebrow mt-6">Also available on</h2>
+              <MarketplaceRow className="mt-3" />
+            </>
+          ) : null}
         </div>
 
         <div className="grid gap-10 sm:grid-cols-3">

@@ -75,7 +75,7 @@
   --olive-soft: oklch(0.52 0.012 110); /* #6B6E64 olive grey */
   --gold: oklch(0.71 0.083 78); /* #C5A059 metallic gold */
   --gold-soft: oklch(0.855 0.048 82);
-  --driftwood: oklch(0.585 0.03 55); /* #8D786B */
+  --driftwood: #756358; /* 4.5:1 or better on cream */
   --truffle: oklch(0.42 0.031 52); /* #655247 */
   --earth: oklch(0.359 0.043 51); /* #5A3E2B */
   --sand: oklch(0.845 0.036 78); /* #DCC8AF */
@@ -113,7 +113,6 @@
   --elevation-1: 0 1px 2px rgb(35 24 21 / 0.04);
   --elevation-2: 0 8px 24px -4px rgb(35 24 21 / 0.05);
 }
-
 
 @layer base {
   * {

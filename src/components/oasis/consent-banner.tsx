@@ -152,7 +152,7 @@ export function PrivacyPreferencesLink({ className }: { className?: string }) {
     <button
       type="button"
       onClick={openPreferences}
-      className={className ?? "link-underline text-driftwood hover:text-foreground"}
+      className={className ?? "link-underline min-h-8 text-driftwood hover:text-foreground"}
     >
       Privacy preferences
     </button>

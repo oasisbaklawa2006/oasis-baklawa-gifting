@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
 import { EmptyState } from "@/components/oasis/states";
 import { Button } from "@/components/ui/button";
-import { cafeLocalPickupStub, CAFE_LOCAL_PICKUP_CHANNEL } from "@/data/collection-families";
+import { cafeLocalPickupStub } from "@/data/collection-families";
 
 export const Route = createFileRoute("/cafe-local-pickup")({
   head: () => ({
@@ -36,11 +36,6 @@ function CafeLocalPickupPage() {
           description={cafeLocalPickupStub.description}
           action={
             <div className="flex flex-wrap justify-center gap-3">
-              <Button asChild variant="outline">
-                <Link to="/shop" search={{ channel: CAFE_LOCAL_PICKUP_CHANNEL }}>
-                  Shop filter (stub)
-                </Link>
-              </Button>
               <Button asChild>
                 <Link to="/shop">Browse the published range</Link>
               </Button>

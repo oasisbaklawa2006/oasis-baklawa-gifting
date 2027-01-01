@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { lookupOrder } from "@/lib/commerce.functions";
 import { loadOrderRefs } from "@/lib/account";
+import { onlineOrderingOpen } from "@/lib/ordering";
 
 export const Route = createFileRoute("/order/$reference")({
   head: () => ({
@@ -73,11 +74,13 @@ function OrderPage() {
 
       <header className="mt-6 max-w-2xl">
         <p className="eyebrow">Order</p>
-        <h1 className="mt-3 text-3xl md:text-[2.5rem]">Thank you — your order is with us</h1>
+        <h1 className="mt-3 text-3xl md:text-[2.5rem]">
+          {onlineOrderingOpen ? "Thank you — your order is with us" : "Look up an order"}
+        </h1>
         <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">
-          Your reference is{" "}
-          <span className="font-medium text-foreground tabular-nums">{reference}</span>. Keep it
-          handy for any question about this order.
+          {onlineOrderingOpen ? "Your reference is" : "Online ordering is not open yet. Reference:"}{" "}
+          <span className="font-medium text-foreground tabular-nums">{reference}</span>.
+          {onlineOrderingOpen ? " Keep it handy for any question about this order." : null}
         </p>
       </header>
 

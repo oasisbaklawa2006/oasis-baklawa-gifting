@@ -195,6 +195,9 @@ function ProductPage() {
               />
             </div>
           </div>
+          {product.representativePhoto ? (
+            <p className="mt-2 text-xs text-muted-foreground">Representative photo</p>
+          ) : null}
           <ul className="mt-4 flex gap-3">
             {product.images.map((img, i) => (
               <li key={img.src + i}>

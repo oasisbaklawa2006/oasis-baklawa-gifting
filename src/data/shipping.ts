@@ -37,7 +37,7 @@ export const serviceLevels: ServiceLevel[] = [
     id: "standard",
     name: "Standard delivery",
     summary: "Insulated box, tracked, delivered by our courier partner.",
-    feeNote: "Fee shown at checkout (placeholder)",
+    feeNote: "Fee confirmed with your order",
     transitAdjustment: 0,
     cutoffHour: 15,
     availability: "Available across all serviceable zones",
@@ -46,7 +46,7 @@ export const serviceLevels: ServiceLevel[] = [
     id: "express",
     name: "Express delivery",
     summary: "Priority handling and the earliest available courier slot.",
-    feeNote: "Surcharge applies (placeholder)",
+    feeNote: "Surcharge applies",
     transitAdjustment: -1,
     cutoffHour: 13,
     availability: "Selected metro PIN codes",
@@ -55,7 +55,7 @@ export const serviceLevels: ServiceLevel[] = [
     id: "same-day",
     name: "Same-day city delivery",
     summary: "Hand-packed and dispatched from the nearest counter.",
-    feeNote: "Flat city fee (placeholder)",
+    feeNote: "Flat city fee",
     transitAdjustment: -2,
     cutoffHour: 12,
     availability: "Within our store cities only",
@@ -353,7 +353,7 @@ export const shippingPolicies = [
 export const shippingFaqs = [
   {
     q: "How is the delivery date calculated?",
-    a: "The estimate combines your PIN code zone, the service level you choose and the daily dispatch cut-off. Working days exclude Sunday. Dates shown in this build are indicative.",
+    a: "The estimate combines your PIN code zone, the service level you choose and the daily dispatch cut-off. Working days exclude Sunday. Dates shown are indicative.",
   },
   {
     q: "Can I choose a delivery date for a gift?",
