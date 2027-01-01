@@ -12,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useConsent } from "@/lib/marketing/runtime";
 import { consentConfig } from "@/config/marketing";
+import { onlineOrderingOpen } from "@/lib/ordering";
 
-function PreferencesPanel({ onClose }: { onClose: () => void }) {
+export function PreferencesPanel({ onClose }: { onClose: () => void }) {
   const { consent, save } = useConsent();
   const [analytics, setAnalytics] = useState(consent.analytics);
   const [marketing, setMarketing] = useState(consent.marketing);
@@ -39,7 +40,9 @@ function PreferencesPanel({ onClose }: { onClose: () => void }) {
             <div>
               <p className="text-[0.9375rem]">Strictly necessary</p>
               <p className="mt-1 text-[0.8125rem] text-muted-foreground">
-                Basket, checkout and security. Always on.
+                {onlineOrderingOpen
+                  ? "Basket, checkout and security. Always on."
+                  : "Security and your saved choices. Always on."}
               </p>
             </div>
             <Switch checked disabled aria-label="Strictly necessary — always on" />
@@ -57,7 +60,9 @@ function PreferencesPanel({ onClose }: { onClose: () => void }) {
             <div>
               <p className="text-[0.9375rem]">Marketing</p>
               <p className="mt-1 text-[0.8125rem] text-muted-foreground">
-                Personalised offers, reminders about a saved basket and relevant advertising.
+                {onlineOrderingOpen
+                  ? "Personalised offers, reminders about a saved basket and relevant advertising."
+                  : "Personalised offers and relevant advertising."}
               </p>
             </div>
             <Switch checked={marketing} onCheckedChange={setMarketing} aria-label="Marketing" />

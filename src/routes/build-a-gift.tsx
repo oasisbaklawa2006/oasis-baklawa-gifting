@@ -116,7 +116,7 @@ function BuildAGiftPage() {
         </ol>
       </section>
 
-      <section className="container-oasis grid gap-10 pb-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
+      <section className="container-oasis grid grid-cols-1 gap-10 pb-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
         <div className="min-w-0">
           {step === 0 ? (
             <fieldset>
@@ -172,7 +172,7 @@ function BuildAGiftPage() {
                     <li
                       key={p.id}
                       className={cn(
-                        "flex items-center gap-4 rounded-sm border p-3",
+                        "flex flex-wrap items-center justify-end gap-4 rounded-sm border p-3",
                         count > 0 ? "border-espresso bg-premium" : "border-border",
                       )}
                     >
@@ -184,7 +184,7 @@ function BuildAGiftPage() {
                         loading="lazy"
                         className="size-16 shrink-0 rounded-sm object-cover"
                       />
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-32 flex-1">
                         <p className="truncate font-display text-[0.9375rem]">{p.name}</p>
                         <p className="truncate text-xs text-muted-foreground">{p.categoryCue}</p>
                       </div>
