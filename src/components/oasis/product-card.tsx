@@ -80,7 +80,7 @@ export function ProductCard({ product, priority = false, browseOnly = false, cla
                 setCartOpen(true);
                 toast.success(`${product.name} added`, { description: variant.label });
               }}
-              className="h-11 w-full rounded-sm border border-border bg-background/95 text-[0.8125rem] font-medium tracking-wide text-foreground backdrop-blur-[2px] transition-colors hover:bg-espresso hover:text-background"
+              className="h-11 w-full rounded-full border border-border bg-background/95 text-[0.8125rem] font-medium tracking-wide text-foreground backdrop-blur-[2px] transition-colors hover:bg-espresso hover:text-background"
             >
               Quick add
             </button>

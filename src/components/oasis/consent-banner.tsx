@@ -103,7 +103,7 @@ export function ConsentBanner({
       <div
         role="region"
         aria-label="Privacy choices"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-premium/95 backdrop-blur"
+        className="fixed inset-x-0 bottom-[var(--bottom-nav-h)] z-50 border-t border-border bg-premium/95 backdrop-blur"
       >
         <div className="container-oasis flex items-center justify-between gap-3 py-2">
           <p className="text-[0.8125rem] leading-snug text-muted-foreground">
@@ -116,7 +116,9 @@ export function ConsentBanner({
             <Button variant="outline" onClick={onDecline}>
               Decline
             </Button>
-            <Button onClick={onAccept}>Accept</Button>
+            <Button data-plain onClick={onAccept}>
+              Accept
+            </Button>
           </div>
         </div>
       </div>

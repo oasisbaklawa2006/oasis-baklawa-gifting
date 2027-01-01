@@ -285,13 +285,19 @@ function ProductPage() {
             {commerceOrderingAvailable ? (
               <>
                 <QuantityControl value={quantity} onChange={setQuantity} />
-                <Button size="lg" className="min-w-40 flex-1 sm:flex-none" onClick={addToCart}>
+                <Button
+                  size="lg"
+                  className="min-w-40 flex-1 sm:flex-none"
+                  data-icon="bag"
+                  onClick={addToCart}
+                >
                   Add to cart
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
                   className="min-w-40 flex-1 sm:flex-none"
+                  data-icon="bag"
                   onClick={addToCart}
                 >
                   Buy now
@@ -501,7 +507,7 @@ function ProductPage() {
 
       {/* The mobile purchase bar must also fail closed for fixture data. */}
       {commerceOrderingAvailable ? (
-        <div className="sticky bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur-[6px] lg:hidden">
+        <div className="sticky bottom-[var(--bottom-nav-h)] z-30 border-t border-border bg-background/95 p-3 backdrop-blur-[6px] lg:hidden">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
             <div className="min-w-0">
               <p className="truncate text-[0.8125rem]">{product.name}</p>
@@ -509,7 +515,7 @@ function ProductPage() {
                 <PriceDisplay price={variant.price} size="sm" />
               ) : null}
             </div>
-            <Button onClick={addToCart} className="shrink-0">
+            <Button data-icon="bag" onClick={addToCart} className="shrink-0">
               Add to cart
             </Button>
           </div>

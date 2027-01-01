@@ -5,27 +5,27 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-[background-color,color,border-color] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium cursor-pointer transition-[background-color,color,border-color,filter] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-55 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "rounded-sm bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "btn-gold rounded-full shadow-[0_8px_20px_-10px_rgb(122_90_23/0.55)]",
         destructive:
-          "rounded-sm bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "rounded-sm border border-border bg-transparent text-foreground hover:bg-premium",
-        secondary: "rounded-sm bg-secondary text-secondary-foreground hover:bg-sand/60",
-        ghost: "rounded-sm hover:bg-premium hover:text-accent-foreground",
+          "rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline: "btn-glass rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]",
+        secondary: "btn-glass rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]",
+        ghost: "rounded-full hover:bg-premium hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         /** Brand: quiet luxury outline with gold hairline. */
-        gold: "rounded-sm border border-gold bg-transparent text-espresso hover:bg-premium",
+        gold: "btn-glass rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]",
         /** Brand: solid espresso for editorial surfaces. */
-        espresso: "rounded-sm bg-espresso text-background hover:bg-truffle",
+        espresso: "rounded-full bg-espresso text-background hover:bg-truffle",
       },
       size: {
-        default: "h-11 px-5 py-2",
-        sm: "h-9 px-3.5 text-xs",
+        default: "h-12 px-5 py-2",
+        sm: "btn-sm h-[2.625rem] px-3.5 text-xs",
         lg: "h-12 px-8 text-[0.9375rem]",
-        icon: "h-11 w-11 rounded-sm",
+        icon: "h-11 w-11 rounded-full",
       },
     },
     defaultVariants: {
