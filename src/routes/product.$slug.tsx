@@ -29,12 +29,11 @@ import type { Product } from "@/data/types";
 import { cn } from "@/lib/utils";
 import { siteUrl } from "@/lib/site-url";
 import { noImage } from "@/data/brand";
-import { paymentLaunchPolicy } from "@/payments/launch-policy";
 import {
   canDisplayLiveRetailPrice,
-  canEnableRetailOrdering,
   fixtureRetailEvidence,
 } from "@/lib/catalogue/retail-offer-policy";
+import { onlineOrderingOpen } from "@/lib/ordering";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }): { product: Product } => {
@@ -127,10 +126,7 @@ function ProductPage() {
   // This route still resolves data/catalog.ts fixtures. Gateway enablement alone
   // must never make those fixtures look like authorized prices or inventory.
   const livePricePublished = canDisplayLiveRetailPrice(fixtureRetailEvidence);
-  const commerceOrderingAvailable = canEnableRetailOrdering({
-    ...fixtureRetailEvidence,
-    checkoutCertified: paymentLaunchPolicy.operational,
-  });
+  const commerceOrderingAvailable = onlineOrderingOpen;
 
   const addToCart = () => {
     if (!variant || !commerceOrderingAvailable) return;
@@ -250,8 +246,8 @@ function ProductPage() {
           ) : null}
 
           <p className="mt-4 text-sm text-muted-foreground" role="status">
-            Browse a sample of our range. Live prices, availability and online ordering are
-            currently unavailable.
+            Online ordering is not open yet. Send us an enquiry and we will confirm price and
+            availability.
           </p>
 
           <fieldset className="mt-8">
@@ -298,7 +294,13 @@ function ProductPage() {
                   Buy now
                 </Button>
               </>
-            ) : null}
+            ) : (
+              <Button asChild size="lg" className="min-w-40 flex-1 sm:flex-none">
+                <Link to="/contact" search={{ product: product.slug, pack: variantId }}>
+                  Enquire about this box
+                </Link>
+              </Button>
+            )}
             <WishlistButton productId={product.id} productName={product.name} />
           </div>
 
@@ -326,40 +328,42 @@ function ProductPage() {
             ))}
           </ul>
 
-          <div className="mt-8 rounded-sm border border-border bg-premium p-5">
-            <p className="eyebrow">Send as a gift</p>
-            <label htmlFor="pdp-gift-message" className="mt-4 block text-[0.875rem] font-medium">
-              Gift card message
-            </label>
-            <Textarea
-              id="pdp-gift-message"
-              rows={3}
-              maxLength={GIFT_MESSAGE_MAX}
-              value={giftMessage}
-              onChange={(e) => setGiftMessage(e.target.value)}
-              className="mt-2 bg-background"
-              placeholder="Written by hand onto the gift card."
-            />
-            <p className="mt-1 text-xs tabular-nums text-muted-foreground">
-              {giftMessage.length} / {GIFT_MESSAGE_MAX}
-            </p>
-            <div className="mt-4 rounded-sm border border-border bg-card p-5">
-              <p className="eyebrow">Card preview</p>
-              <p className="mt-2 whitespace-pre-wrap font-display text-base leading-relaxed">
-                {giftMessage || "Your message will appear here."}
-              </p>
-            </div>
-            <label className="mt-4 flex items-start gap-3 text-[0.875rem]">
-              <Checkbox
-                checked={conceal}
-                onCheckedChange={(v) => setConceal(v === true)}
-                className="mt-0.5"
+          {commerceOrderingAvailable ? (
+            <div className="mt-8 rounded-sm border border-border bg-premium p-5">
+              <p className="eyebrow">Send as a gift</p>
+              <label htmlFor="pdp-gift-message" className="mt-4 block text-[0.875rem] font-medium">
+                Gift card message
+              </label>
+              <Textarea
+                id="pdp-gift-message"
+                rows={3}
+                maxLength={GIFT_MESSAGE_MAX}
+                value={giftMessage}
+                onChange={(e) => setGiftMessage(e.target.value)}
+                className="mt-2 bg-background"
+                placeholder="Written by hand onto the gift card."
               />
-              <span>
-                This order is a gift — conceal prices and invoice slips from the shipping parcel.
-              </span>
-            </label>
-          </div>
+              <p className="mt-1 text-xs tabular-nums text-muted-foreground">
+                {giftMessage.length} / {GIFT_MESSAGE_MAX}
+              </p>
+              <div className="mt-4 rounded-sm border border-border bg-card p-5">
+                <p className="eyebrow">Card preview</p>
+                <p className="mt-2 whitespace-pre-wrap font-display text-base leading-relaxed">
+                  {giftMessage || "Your message will appear here."}
+                </p>
+              </div>
+              <label className="mt-4 flex items-start gap-3 text-[0.875rem]">
+                <Checkbox
+                  checked={conceal}
+                  onCheckedChange={(v) => setConceal(v === true)}
+                  className="mt-0.5"
+                />
+                <span>
+                  This order is a gift — conceal prices and invoice slips from the shipping parcel.
+                </span>
+              </label>
+            </div>
+          ) : null}
 
           <div className="mt-8">
             <p className="eyebrow">Dietary &amp; compliance</p>
@@ -376,8 +380,8 @@ function ProductPage() {
               </ul>
             ) : (
               <p className="mt-2 text-[0.8125rem] text-muted-foreground">
-                No dietary or certification claims are published for this product. Verified
-                information will appear here once supplied by Oasis Baklawa.
+                No dietary or certification claims are published for this product. Ask us if you
+                need allergen or certification details.
               </p>
             )}
           </div>
@@ -390,6 +394,7 @@ function ProductPage() {
             </p>
           )}
 
+          <h2 className="sr-only">Product information</h2>
           <Accordion type="single" collapsible className="mt-4" defaultValue="description">
             <AccordionItem value="description" className="border-border">
               <AccordionTrigger className="text-[0.9375rem]">Description</AccordionTrigger>
@@ -419,32 +424,35 @@ function ProductPage() {
                 <p className="mt-3">{product.shelfLife}</p>
               </AccordionContent>
             </AccordionItem>
-            <AccordionItem value="shipping" className="border-border">
-              <AccordionTrigger className="text-[0.9375rem]">Shipping</AccordionTrigger>
-              <AccordionContent className="text-[0.875rem] leading-relaxed text-muted-foreground">
-                <p>
-                  Dispatched in a rigid insulated box, tracked end to end. Orders placed before the
-                  daily cut-off join the same day&rsquo;s dispatch run; there is no Sunday dispatch.
-                </p>
-                <p className="mt-3">
-                  See{" "}
-                  <Link
-                    to="/shipping"
-                    className="text-foreground underline decoration-gold/70 underline-offset-4"
-                  >
-                    shipping zones and delivery times
-                  </Link>{" "}
-                  or{" "}
-                  <Link
-                    to="/track-order"
-                    className="text-foreground underline decoration-gold/70 underline-offset-4"
-                  >
-                    track an existing order
-                  </Link>
-                  .
-                </p>
-              </AccordionContent>
-            </AccordionItem>
+            {commerceOrderingAvailable ? (
+              <AccordionItem value="shipping" className="border-border">
+                <AccordionTrigger className="text-[0.9375rem]">Shipping</AccordionTrigger>
+                <AccordionContent className="text-[0.875rem] leading-relaxed text-muted-foreground">
+                  <p>
+                    Dispatched in a rigid insulated box, tracked end to end. Orders placed before
+                    the daily cut-off join the same day&rsquo;s dispatch run; there is no Sunday
+                    dispatch.
+                  </p>
+                  <p className="mt-3">
+                    See{" "}
+                    <Link
+                      to="/shipping"
+                      className="text-foreground underline decoration-gold/70 underline-offset-4"
+                    >
+                      shipping zones and delivery times
+                    </Link>{" "}
+                    or{" "}
+                    <Link
+                      to="/track-order"
+                      className="text-foreground underline decoration-gold/70 underline-offset-4"
+                    >
+                      track an existing order
+                    </Link>
+                    .
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+            ) : null}
             <AccordionItem value="details" className="border-border">
               <AccordionTrigger className="text-[0.9375rem]">Product details</AccordionTrigger>
               <AccordionContent>

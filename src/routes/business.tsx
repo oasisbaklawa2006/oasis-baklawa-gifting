@@ -184,9 +184,6 @@ function BusinessPage() {
             <Button size="lg" variant="outline" asChild>
               <a href="#enquiry">Speak to sales</a>
             </Button>
-            <Button size="lg" variant="ghost" className="justify-start sm:justify-center" disabled>
-              Existing business customer — sign in (coming soon)
-            </Button>
           </div>
         </div>
         <div className="overflow-hidden rounded-sm bg-premium">

@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Minus, Plus } from "lucide-react";
 
+import { SendSelection } from "@/components/oasis/send-selection";
+import { boxEnquiry } from "@/lib/enquiry-draft";
 import { SectionHeading } from "@/components/oasis/section-heading";
 import { Breadcrumbs } from "@/components/oasis/breadcrumbs";
 import { Button } from "@/components/ui/button";
@@ -85,7 +87,7 @@ function BuildAGiftPage() {
           eyebrow="Bespoke gifting"
           title="Build a gift"
           as="h1"
-          intro="Choose a format, fill each compartment, then finish it. This is a front-end demonstrator — pricing and contents are illustrative until the governed catalogue and production system are connected."
+          intro="Choose a format, fill each compartment, then finish it. Send us your selection and we will reply with price and availability."
         />
         <ol className="mt-10 flex flex-wrap gap-x-6 gap-y-3" aria-label="Progress">
           {steps.map((label, i) => (
@@ -145,9 +147,7 @@ function BuildAGiftPage() {
                     <p className="eyebrow">{f.format === "chest" ? "Chest" : "Box"}</p>
                     <p className="mt-2 font-display text-xl">{f.name}</p>
                     <p className="mt-1 text-[0.8125rem] text-muted-foreground">{f.description}</p>
-                    <p className="mt-4 text-[0.875rem] tabular-nums">
-                      {f.capacity} compartments · design preview
-                    </p>
+                    <p className="mt-4 text-[0.875rem] tabular-nums">{f.capacity} compartments</p>
                   </button>
                 ))}
               </div>
@@ -340,16 +340,8 @@ function BuildAGiftPage() {
               <Button onClick={() => setStep((s) => Math.min(steps.length - 1, s + 1))}>
                 Continue
               </Button>
-            ) : (
-              <Button disabled>Gift ordering unavailable</Button>
-            )}
+            ) : null}
           </div>
-          {step === steps.length - 1 ? (
-            <p className="mt-3 text-sm text-muted-foreground" role="status">
-              This is a composition preview only. Selections and finishing cannot be saved to an
-              order until the Core-authoritative gifting quotation contract is connected.
-            </p>
-          ) : null}
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
@@ -378,10 +370,22 @@ function BuildAGiftPage() {
                 <dd className="text-right">{conceal ? "Concealed" : "Included"}</dd>
               </div>
             </dl>
-            <p className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
-              Live pricing is unavailable. A final quote requires approved Core retail products,
-              packaging and a verified bill of materials.
-            </p>
+            <SendSelection
+              ready={used > 0}
+              draft={boxEnquiry({
+                box: format.name,
+                items: Object.entries(selection).map(([id, count]) => ({
+                  name: products.find((p) => p.id === id)?.name ?? id,
+                  count,
+                })),
+                finishes: [
+                  `Ribbon: ${ribbon.label}`,
+                  `Seal: ${seal.label}`,
+                  ...(conceal ? ["Please leave prices and invoice slips out of the parcel."] : []),
+                ],
+                message,
+              })}
+            />
             <Button asChild variant="outline" className="mt-5 w-full">
               <Link to="/gifting">Browse ready-made gifts</Link>
             </Button>

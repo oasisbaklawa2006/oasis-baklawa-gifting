@@ -75,9 +75,7 @@ function CollectionsPage() {
                   {collection.description}
                 </p>
                 <p className="mt-3 text-[0.75rem] uppercase tracking-[0.12em] text-driftwood">
-                  {published
-                    ? `${count} ${count === 1 ? "product" : "products"}`
-                    : "Pending Core / AI Studio publication"}
+                  {published ? `${count} ${count === 1 ? "product" : "products"}` : "Coming soon"}
                 </p>
               </article>
             );

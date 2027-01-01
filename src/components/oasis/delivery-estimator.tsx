@@ -26,9 +26,9 @@ export function DeliveryEstimator({ compact = false, className }: Props) {
       <div className="flex items-start gap-3">
         <Truck className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
         <div className="min-w-0">
-          <h3 className={cn("font-display", compact ? "text-lg" : "text-xl md:text-2xl")}>
+          <h2 className={cn("font-display", compact ? "text-lg" : "text-xl md:text-2xl")}>
             Confirm delivery availability
-          </h3>
+          </h2>
           <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted-foreground" role="status">
             Live PIN-code eligibility, delivery dates, dispatch cut-offs and shipping charges are
             not yet available online. Please contact the Oasis team to confirm the destination and

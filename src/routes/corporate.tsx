@@ -130,9 +130,6 @@ function CorporatePage() {
             A business account area with order history, repeat ordering and GST invoicing is
             planned. Until it opens, please reach us through the enquiry form.
           </p>
-          <Button variant="outline" className="mt-5 w-full" disabled>
-            Account sign-in — coming soon
-          </Button>
         </div>
       </section>
 

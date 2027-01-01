@@ -38,7 +38,7 @@ export function EmptyState({
   return (
     <div className="border border-dashed border-border bg-utility px-6 py-16 text-center">
       <span className="gold-rule mx-auto block" aria-hidden="true" />
-      <h3 className="mt-5 font-display text-2xl">{title}</h3>
+      <h2 className="mt-5 font-display text-2xl">{title}</h2>
       <p className="mx-auto mt-3 max-w-md text-[0.875rem] leading-relaxed text-muted-foreground">
         {description}
       </p>

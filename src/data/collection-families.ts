@@ -17,8 +17,7 @@ export const designCollectionFamilies: Collection[] = [
     slug: "arabesque",
     name: "Arabesque",
     kicker: "Design family",
-    description:
-      "Arabesque presentation chests and boxes. Range mapping is held until governed catalogue publication.",
+    description: "Arabesque presentation chests and boxes. The range will be listed here soon.",
     image: familyMedia.chocolates,
     ...pending,
   },
@@ -27,8 +26,7 @@ export const designCollectionFamilies: Collection[] = [
     slug: "bandhej",
     name: "Bandhej",
     kicker: "Design family",
-    description:
-      "Bandhej gifting line. Awaiting approved Core product IDs and hero media from AI Studio.",
+    description: "Bandhej gifting line. Photographs and the full range will follow.",
     image: brandMedia.giftBanner,
     ...pending,
   },
@@ -71,6 +69,6 @@ export const cafeLocalPickupStub = {
   id: CAFE_LOCAL_PICKUP_CHANNEL,
   label: "Cafe & Local Pickup",
   description:
-    "Ready snacks and café counter items for local pickup. SKUs and serviceability are pending governed Core / AI Studio publication — no prices or stock are shown here.",
+    "Ready snacks and café counter items for local pickup. The counter menu is not listed online yet.",
   publicationStatus: "pending-core-publication" as const,
 };

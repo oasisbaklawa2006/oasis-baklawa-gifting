@@ -11,8 +11,7 @@ export const Route = createFileRoute("/cafe-local-pickup")({
       { title: `${cafeLocalPickupStub.label} — Oasis Baklawa` },
       {
         name: "description",
-        content:
-          "Café counter and local pickup range. Governed catalogue publication pending — browse-only placeholder.",
+        content: "Café counter and local pickup range. The menu is not listed online yet.",
       },
       { name: "robots", content: "noindex, follow" },
     ],
@@ -31,6 +30,7 @@ function CafeLocalPickupPage() {
         ]}
       />
       <div className="mt-12">
+        <h1 className="sr-only">Cafe &amp; Local Pickup</h1>
         <EmptyState
           title={cafeLocalPickupStub.label}
           description={cafeLocalPickupStub.description}
@@ -49,7 +49,7 @@ function CafeLocalPickupPage() {
         />
       </div>
       <p className="mx-auto mt-8 max-w-lg text-center text-xs text-muted-foreground">
-        Pending Core / AI Studio publication. No SKUs, prices or pickup promises are shown.
+        The café counter menu is not listed online yet.
       </p>
     </div>
   );

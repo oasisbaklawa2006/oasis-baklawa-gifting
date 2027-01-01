@@ -55,6 +55,7 @@ function HomePage() {
 
       {/* Two featured editorial collections */}
       <section className="container-oasis section-y">
+        <h2 className="sr-only">Featured collections</h2>
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
           {collections.slice(0, 2).map((collection) => (
             <CollectionCard key={collection.id} collection={collection} />
